@@ -1,0 +1,91 @@
+<odoo>
+    <data>
+        <record id="view_accreditation_scan_wizard_form" model="ir.ui.view">
+            <field name="name">accreditation.scan.wizard.form</field>
+            <field name="model">accreditation.scan.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Écran de contrôle d'accès">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Contrôle d'accès</h1>
+                        </div>
+                        <div class="alert alert-success" role="alert" invisible="result != 'granted'">
+                            <strong>Accès autorisé.</strong>
+                        </div>
+                        <div class="alert alert-danger" role="alert" invisible="result != 'denied'">
+                            <strong>Accès refusé.</strong> <field name="reason" nolabel="1" readonly="1"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="zone_id" required="1"/>
+                                <field name="terminal_id"/>
+                                <field name="direction"/>
+                                <field name="operator_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="token_input" placeholder="Token QR"/>
+                                <field name="badge_number_input" placeholder="Numéro de badge"/>
+                            </group>
+                        </group>
+                        <group invisible="result == 'none'">
+                            <field name="result" readonly="1"/>
+                            <field name="badge_id" readonly="1"/>
+                            <field name="badge_partner_id" readonly="1"/>
+                            <field name="badge_category_id" readonly="1"/>
+                            <field name="badge_state" readonly="1"/>
+                            <field name="badge_zones" readonly="1"/>
+                            <field name="scan_id" readonly="1"/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_check" type="object" string="Contrôler" class="btn-primary"/>
+                        <button name="action_reset" type="object" string="Nouveau contrôle" class="btn-secondary"/>
+                        <button string="Fermer" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_scan_wizard" model="ir.actions.act_window">
+            <field name="name">Écran de contrôle</field>
+            <field name="res_model">accreditation.scan.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <record id="view_accreditation_replace_wizard_form" model="ir.ui.view">
+            <field name="name">accreditation.replace.wizard.form</field>
+            <field name="model">accreditation.replace.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Remplacer une personne">
+                    <sheet>
+                        <div class="alert alert-warning" role="alert">
+                            Le remplacement crée une nouvelle version de la liste finale, révoque l'ancien badge
+                            et prépare le dossier de la nouvelle personne. Un nouveau badge est généré si le dossier
+                            peut être approuvé immédiatement.
+                        </div>
+                        <group>
+                            <group>
+                                <field name="old_line_id" readonly="1"/>
+                                <field name="old_partner_id" readonly="1"/>
+                                <field name="old_badge_id" readonly="1"/>
+                                <field name="roster_id" readonly="1"/>
+                                <field name="event_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="new_partner_id"/>
+                                <field name="new_category_id"/>
+                                <field name="reason"/>
+                                <field name="new_line_id" readonly="1" invisible="new_line_id == False"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_replace" type="object" string="Remplacer" class="btn-primary"/>
+                        <button string="Annuler" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

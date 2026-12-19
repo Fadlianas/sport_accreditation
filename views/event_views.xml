@@ -1,0 +1,56 @@
+<odoo>
+    <data>
+        <record id="view_accreditation_event_list" model="ir.ui.view">
+            <field name="name">accreditation.event.list</field>
+            <field name="model">accreditation.event</field>
+            <field name="arch" type="xml">
+                <list string="Événements">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="location"/>
+                    <field name="default_language"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_event_form" model="ir.ui.view">
+            <field name="name">accreditation.event.form</field>
+            <field name="model">accreditation.event</field>
+            <field name="arch" type="xml">
+                <form string="Événement">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Nom de l'événement"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="location"/>
+                                <field name="default_language"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="badge_valid_from"/>
+                                <field name="badge_valid_to"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_event" model="ir.actions.act_window">
+            <field name="name">Événements</field>
+            <field name="res_model">accreditation.event</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

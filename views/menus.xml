@@ -1,0 +1,177 @@
+<odoo>
+    <data>
+        <menuitem id="menu_accreditation_root"
+                  name="Accréditation"
+                  sequence="70"
+                  web_icon="sport_accreditation,static/description/icon.png"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_delegation,sport_accreditation.group_accreditation_controller,sport_accreditation.group_accreditation_provider,sport_accreditation.group_accreditation_auditor"/>
+
+        <menuitem id="menu_accreditation_dashboard"
+                  name="Tableau de bord"
+                  sequence="10"
+                  parent="menu_accreditation_root"
+                  action="sport_accreditation.action_accreditation_dashboard"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_controller,sport_accreditation.group_accreditation_delegation,sport_accreditation.group_accreditation_auditor"/>
+
+        <menuitem id="menu_accreditation_roster"
+                  name="Rosters"
+                  sequence="20"
+                  parent="menu_accreditation_root"
+                  action="sport_accreditation.action_accreditation_roster"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_delegation"/>
+
+        <menuitem id="menu_accreditation_dossier"
+                  name="Dossiers"
+                  sequence="30"
+                  parent="menu_accreditation_root"
+                  action="sport_accreditation.action_accreditation_dossier"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_delegation,sport_accreditation.group_accreditation_provider"/>
+
+        <menuitem id="menu_accreditation_badge"
+                  name="Badges"
+                  sequence="40"
+                  parent="menu_accreditation_root"
+                  action="sport_accreditation.action_accreditation_badge"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_controller,sport_accreditation.group_accreditation_delegation,sport_accreditation.group_accreditation_provider"/>
+
+        <!-- Contrôle d'accès -->
+        <menuitem id="menu_accreditation_access"
+                  name="Contrôle d'accès"
+                  sequence="50"
+                  parent="menu_accreditation_root"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_controller"/>
+
+        <menuitem id="menu_accreditation_scan_wizard"
+                  name="Écran de contrôle"
+                  sequence="10"
+                  parent="menu_accreditation_access"
+                  action="sport_accreditation.action_accreditation_scan_wizard"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_controller"/>
+
+        <menuitem id="menu_accreditation_scan"
+                  name="Journal des scans"
+                  sequence="20"
+                  parent="menu_accreditation_access"
+                  action="sport_accreditation.action_accreditation_scan"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_controller"/>
+
+        <menuitem id="menu_accreditation_terminal"
+                  name="Terminaux"
+                  sequence="30"
+                  parent="menu_accreditation_access"
+                  action="sport_accreditation.action_accreditation_terminal"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_blacklist"
+                  name="Liste noire"
+                  sequence="40"
+                  parent="menu_accreditation_access"
+                  action="sport_accreditation.action_accreditation_blacklist"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager"/>
+
+        <!-- Prestataires -->
+        <menuitem id="menu_accreditation_provider"
+                  name="Prestataires"
+                  sequence="60"
+                  parent="menu_accreditation_root"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_provider"/>
+
+        <menuitem id="menu_accreditation_provider_company"
+                  name="Sociétés prestataires"
+                  sequence="10"
+                  parent="menu_accreditation_provider"
+                  action="sport_accreditation.action_accreditation_provider"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_provider"/>
+
+        <menuitem id="menu_accreditation_provider_person"
+                  name="Personnels prestataires"
+                  sequence="20"
+                  parent="menu_accreditation_provider"
+                  action="sport_accreditation.action_accreditation_provider_person"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_provider"/>
+
+        <!-- Reporting et audit -->
+        <menuitem id="menu_accreditation_reporting"
+                  name="Reporting et audit"
+                  sequence="70"
+                  parent="menu_accreditation_root"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_auditor"/>
+
+        <menuitem id="menu_accreditation_audit_log"
+                  name="Journal d'audit"
+                  sequence="10"
+                  parent="menu_accreditation_reporting"
+                  action="sport_accreditation.action_accreditation_audit_log"
+                  groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_auditor"/>
+
+        <!-- Configuration -->
+        <menuitem id="menu_accreditation_configuration"
+                  name="Configuration"
+                  sequence="90"
+                  parent="menu_accreditation_root"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_event"
+                  name="Événements"
+                  sequence="10"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_event"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_site"
+                  name="Sites"
+                  sequence="20"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_site"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_zone"
+                  name="Zones"
+                  sequence="30"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_zone"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_category"
+                  name="Catégories"
+                  sequence="40"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_category"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_document_type"
+                  name="Types de documents"
+                  sequence="50"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_document_type"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_access_rule"
+                  name="Règles d'accès"
+                  sequence="60"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_access_rule"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_badge_template"
+                  name="Modèles de badge"
+                  sequence="70"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_badge_template"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_quota"
+                  name="Quotas (mock)"
+                  sequence="80"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_quota"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+
+        <menuitem id="menu_accreditation_config_sport_context"
+                  name="Cadres sportifs (mock)"
+                  sequence="90"
+                  parent="menu_accreditation_configuration"
+                  action="sport_accreditation.action_accreditation_sport_context"
+                  groups="sport_accreditation.group_accreditation_manager"/>
+    </data>
+</odoo>

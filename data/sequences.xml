@@ -1,0 +1,18 @@
+<odoo>
+    <data noupdate="1">
+        <record id="seq_accreditation_dossier" model="ir.sequence">
+            <field name="name">Dossier d'accréditation</field>
+            <field name="code">accreditation.dossier</field>
+            <field name="prefix">DOS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_accreditation_badge" model="ir.sequence">
+            <field name="name">Badge d'accréditation</field>
+            <field name="code">accreditation.badge</field>
+            <field name="prefix">BAD/%(year)s/</field>
+            <field name="padding">6</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

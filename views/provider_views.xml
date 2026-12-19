@@ -1,0 +1,137 @@
+<odoo>
+    <data>
+        <!-- Sociétés prestataires -->
+        <record id="view_accreditation_provider_list" model="ir.ui.view">
+            <field name="name">accreditation.provider.list</field>
+            <field name="model">accreditation.provider</field>
+            <field name="arch" type="xml">
+                <list string="Sociétés prestataires">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="contact_name"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="person_ids" widget="many2many_tags"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_provider_form" model="ir.ui.view">
+            <field name="name">accreditation.provider.form</field>
+            <field name="model">accreditation.provider</field>
+            <field name="arch" type="xml">
+                <form string="Société prestataire">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Nom de la société prestataire"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="partner_id"/>
+                                <field name="contact_name"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="email" widget="email"/>
+                                <field name="phone" widget="phone"/>
+                                <field name="user_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                        <notebook>
+                            <page string="Personnels" name="persons">
+                                <field name="person_ids" context="{'default_provider_id': id}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="job_title"/>
+                                        <field name="category_id"/>
+                                        <field name="state"/>
+                                        <field name="dossier_id"/>
+                                        <field name="badge_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_provider" model="ir.actions.act_window">
+            <field name="name">Sociétés prestataires</field>
+            <field name="res_model">accreditation.provider</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Personnels prestataires -->
+        <record id="view_accreditation_provider_person_list" model="ir.ui.view">
+            <field name="name">accreditation.provider.person.list</field>
+            <field name="model">accreditation.provider.person</field>
+            <field name="arch" type="xml">
+                <list string="Personnels prestataires">
+                    <field name="provider_id"/>
+                    <field name="name"/>
+                    <field name="job_title"/>
+                    <field name="event_id"/>
+                    <field name="category_id"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state == 'active'"
+                           decoration-danger="state == 'revoked'"/>
+                    <field name="dossier_id"/>
+                    <field name="badge_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_provider_person_form" model="ir.ui.view">
+            <field name="name">accreditation.provider.person.form</field>
+            <field name="model">accreditation.provider.person</field>
+            <field name="arch" type="xml">
+                <form string="Personnel prestataire">
+                    <header>
+                        <button name="action_create_dossier" type="object" string="Créer le dossier"
+                                class="btn-primary" invisible="dossier_id != False"/>
+                        <button name="action_open_dossier" type="object" string="Ouvrir le dossier"
+                                class="btn-primary" invisible="dossier_id == False"/>
+                        <button name="action_open_badge" type="object" string="Ouvrir le badge"
+                                class="btn-secondary" invisible="badge_id == False"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="provider_id"/>
+                                <field name="partner_id"/>
+                                <field name="job_title"/>
+                                <field name="event_id"/>
+                            </group>
+                            <group>
+                                <field name="category_id"/>
+                                <field name="valid_from"/>
+                                <field name="valid_to"/>
+                                <field name="dossier_id" readonly="1"/>
+                                <field name="badge_id" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_provider_person" model="ir.actions.act_window">
+            <field name="name">Personnels prestataires</field>
+            <field name="res_model">accreditation.provider.person</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

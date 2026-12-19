@@ -1,0 +1,137 @@
+<odoo>
+    <data>
+        <record id="view_accreditation_dossier_list" model="ir.ui.view">
+            <field name="name">accreditation.dossier.list</field>
+            <field name="model">accreditation.dossier</field>
+            <field name="arch" type="xml">
+                <list string="Dossiers d'accréditation">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="event_id"/>
+                    <field name="category_id"/>
+                    <field name="sport_context_id"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state == 'approved'"
+                           decoration-warning="state in ('pre_registered', 'ready')"
+                           decoration-danger="state == 'refused'"
+                           decoration-muted="state == 'cancelled'"/>
+                    <field name="documents_ok"/>
+                    <field name="active_badge_id"/>
+                    <field name="decision_date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_dossier_form" model="ir.ui.view">
+            <field name="name">accreditation.dossier.form</field>
+            <field name="model">accreditation.dossier</field>
+            <field name="arch" type="xml">
+                <form string="Dossier d'accréditation">
+                    <header>
+                        <button name="action_mark_ready" type="object" string="Prêt à décider"
+                                class="btn-primary"
+                                invisible="state not in ('draft', 'pre_registered')"/>
+                        <button name="action_approve" type="object" string="Approuver"
+                                class="btn-primary"
+                                invisible="state in ('approved', 'refused', 'cancelled')"/>
+                        <button name="action_refuse" type="object" string="Refuser"
+                                class="btn-danger"
+                                invisible="state in ('approved', 'refused', 'cancelled')"/>
+                        <button name="action_create_badge" type="object" string="Générer le badge"
+                                class="btn-primary"
+                                invisible="state != 'approved' or active_badge_id != False"/>
+                        <button name="action_cancel" type="object" string="Annuler le dossier"
+                                class="btn-secondary"
+                                invisible="state == 'cancelled'"
+                                confirm="Annuler ce dossier et révoquer son badge actif éventuel ?"/>
+                        <field name="state" widget="statusbar" statusbar_visible="pre_registered,ready,approved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_badges" type="object" class="oe_stat_button" icon="fa-id-card">
+                                <field name="badge_count" widget="statinfo" string="Badges"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <div class="alert alert-warning" role="alert" invisible="approval_block_reason == False">
+                            <strong>Approbation bloquée :</strong> <field name="approval_block_reason" nolabel="1" readonly="1"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" readonly="state in ('approved', 'refused', 'cancelled')"/>
+                                <field name="event_id" readonly="state in ('approved', 'refused', 'cancelled')"/>
+                                <field name="category_id" readonly="state in ('approved', 'refused', 'cancelled')"/>
+                                <field name="sport_context_id" readonly="1"/>
+                                <field name="provider_id" readonly="state in ('approved', 'refused', 'cancelled')"/>
+                                <field name="provider_person_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="roster_line_id" readonly="1"/>
+                                <field name="roster_list_type" readonly="1"/>
+                                <field name="roster_state" readonly="1"/>
+                                <field name="roster_line_state" readonly="1"/>
+                                <field name="active_badge_id" readonly="1"/>
+                                <field name="required_document_type_ids" widget="many2many_tags" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Vérifications">
+                            <group>
+                                <field name="photo" widget="image" options="{'size': [90, 90]}"/>
+                                <field name="photo_verified"/>
+                                <field name="identity_verified"/>
+                                <field name="eligibility_ok"/>
+                            </group>
+                            <group>
+                                <field name="documents_ok" readonly="1"/>
+                                <field name="missing_document_count" readonly="1"/>
+                                <field name="decision_by_id" readonly="1"/>
+                                <field name="decision_date" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Documents" name="documents">
+                                <field name="document_ids">
+                                    <list editable="bottom">
+                                        <field name="document_type_id"/>
+                                        <field name="name"/>
+                                        <field name="file" filename="filename"/>
+                                        <field name="filename" column_invisible="1"/>
+                                        <field name="expiry_date"/>
+                                        <field name="state"/>
+                                        <field name="verified_by_id" readonly="1"/>
+                                        <field name="verified_on" readonly="1"/>
+                                        <button name="action_validate" type="object" string="Valider"
+                                                icon="fa-check" invisible="state == 'valid'"/>
+                                        <button name="action_reject" type="object" string="Rejeter"
+                                                icon="fa-times" invisible="state == 'rejected'"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Éligibilité et notes" name="notes">
+                                <group>
+                                    <field name="eligibility_notes"/>
+                                    <field name="refusal_reason"
+                                           invisible="state != 'refused' and not refusal_reason"/>
+                                    <field name="notes"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_dossier" model="ir.actions.act_window">
+            <field name="name">Dossiers d'accréditation</field>
+            <field name="res_model">accreditation.dossier</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Aucun dossier</p>
+                <p>Les dossiers sont créés depuis les rosters. Un badge ne peut être généré que pour un dossier approuvé d'une liste finale confirmée.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,151 @@
+<odoo>
+    <data>
+        <!-- Terminaux -->
+        <record id="view_accreditation_terminal_list" model="ir.ui.view">
+            <field name="name">accreditation.terminal.list</field>
+            <field name="model">accreditation.terminal</field>
+            <field name="arch" type="xml">
+                <list string="Terminaux de contrôle">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="site_id"/>
+                    <field name="default_zone_id"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_terminal_form" model="ir.ui.view">
+            <field name="name">accreditation.terminal.form</field>
+            <field name="model">accreditation.terminal</field>
+            <field name="arch" type="xml">
+                <form string="Terminal de contrôle">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="site_id"/>
+                                <field name="default_zone_id"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_terminal" model="ir.actions.act_window">
+            <field name="name">Terminaux</field>
+            <field name="res_model">accreditation.terminal</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Liste noire -->
+        <record id="view_accreditation_blacklist_list" model="ir.ui.view">
+            <field name="name">accreditation.blacklist.list</field>
+            <field name="model">accreditation.blacklist</field>
+            <field name="arch" type="xml">
+                <list string="Liste noire">
+                    <field name="name"/>
+                    <field name="event_id"/>
+                    <field name="partner_id"/>
+                    <field name="badge_id"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="reason"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_blacklist_form" model="ir.ui.view">
+            <field name="name">accreditation.blacklist.form</field>
+            <field name="model">accreditation.blacklist</field>
+            <field name="arch" type="xml">
+                <form string="Liste noire">
+                    <sheet>
+                        <group>
+                            <field name="event_id"/>
+                            <field name="partner_id"/>
+                            <field name="badge_id" domain="[('partner_id', '=', partner_id)]"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="active"/>
+                            <field name="reason"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_blacklist" model="ir.actions.act_window">
+            <field name="name">Liste noire</field>
+            <field name="res_model">accreditation.blacklist</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Journal des scans -->
+        <record id="view_accreditation_scan_list" model="ir.ui.view">
+            <field name="name">accreditation.scan.list</field>
+            <field name="model">accreditation.scan</field>
+            <field name="arch" type="xml">
+                <list string="Journal des scans" create="0">
+                    <field name="scanned_at"/>
+                    <field name="name"/>
+                    <field name="badge_id"/>
+                    <field name="partner_id"/>
+                    <field name="zone_id"/>
+                    <field name="terminal_id"/>
+                    <field name="operator_id"/>
+                    <field name="direction"/>
+                    <field name="result" widget="badge"
+                           decoration-success="result == 'granted'"
+                           decoration-danger="result == 'denied'"/>
+                    <field name="reason"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_scan_form" model="ir.ui.view">
+            <field name="name">accreditation.scan.form</field>
+            <field name="model">accreditation.scan</field>
+            <field name="arch" type="xml">
+                <form string="Scan" create="0" edit="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="scanned_at"/>
+                                <field name="badge_id"/>
+                                <field name="partner_id"/>
+                                <field name="zone_id"/>
+                                <field name="terminal_id"/>
+                                <field name="terminal_name"/>
+                            </group>
+                            <group>
+                                <field name="operator_id"/>
+                                <field name="direction"/>
+                                <field name="result"/>
+                                <field name="reason"/>
+                                <field name="token_input"/>
+                                <field name="badge_number_input"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_scan" model="ir.actions.act_window">
+            <field name="name">Journal des scans</field>
+            <field name="res_model">accreditation.scan</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'create': False}</field>
+        </record>
+    </data>
+</odoo>

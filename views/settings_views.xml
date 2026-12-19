@@ -1,0 +1,31 @@
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sport.accreditation</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Accréditation" string="Accréditation" name="sport_accreditation" logo="/sport_accreditation/static/description/icon.png">
+                    <block title="Paramètres d'accréditation" name="accreditation_setting_container">
+                        <setting id="accreditation_default_event" string="Événement par défaut"
+                                 help="Événement présélectionné dans les vues d'accréditation.">
+                            <field name="accreditation_default_event_id"/>
+                        </setting>
+                        <setting id="accreditation_enable_anti_passback" string="Anti-passback"
+                                 help="Refuse une nouvelle entrée dans la même zone sans sortie enregistrée.">
+                            <field name="accreditation_enable_anti_passback"/>
+                        </setting>
+                        <setting id="accreditation_api_key" string="Clé API des terminaux externes"
+                                 help="Clé attendue par l'endpoint optionnel /api/accreditation/v1/check.">
+                            <field name="accreditation_api_key" password="True"/>
+                        </setting>
+                        <setting id="accreditation_retention_days" string="Durée de conservation (jours)"
+                                 help="Durée de conservation des journaux de scans et d'audit.">
+                            <field name="accreditation_retention_days"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

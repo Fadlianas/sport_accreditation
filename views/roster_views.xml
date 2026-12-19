@@ -1,0 +1,150 @@
+<odoo>
+    <data>
+        <record id="view_accreditation_roster_list" model="ir.ui.view">
+            <field name="name">accreditation.roster.list</field>
+            <field name="model">accreditation.roster</field>
+            <field name="arch" type="xml">
+                <list string="Rosters">
+                    <field name="name"/>
+                    <field name="event_id"/>
+                    <field name="sport_context_id"/>
+                    <field name="list_type"/>
+                    <field name="version"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state == 'confirmed'"
+                           decoration-info="state == 'draft'"
+                           decoration-muted="state in ('cancelled', 'superseded')"/>
+                    <field name="line_count"/>
+                    <field name="selected_count"/>
+                    <field name="reserve_count"/>
+                    <field name="confirmed_at"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_roster_form" model="ir.ui.view">
+            <field name="name">accreditation.roster.form</field>
+            <field name="model">accreditation.roster</field>
+            <field name="arch" type="xml">
+                <form string="Roster">
+                    <header>
+                        <button name="action_confirm_provisional" type="object"
+                                string="Confirmer la liste provisoire"
+                                class="btn-primary"
+                                invisible="list_type != 'provisional' or state != 'draft'"
+                                confirm="Confirmer la liste provisoire ? Des pré-dossiers seront créés, sans badge."/>
+                        <button name="action_confirm_final" type="object"
+                                string="Confirmer la liste finale"
+                                class="btn-primary"
+                                invisible="list_type != 'final' or state != 'draft'"
+                                confirm="Confirmer la liste finale ? Les dossiers non retenus seront annulés et les badges des dossiers approuvés seront générés."/>
+                        <button name="action_view_dossiers" type="object" string="Voir les dossiers" class="btn-secondary"/>
+                        <button name="action_cancel" type="object" string="Annuler le roster" class="btn-secondary"
+                                invisible="state in ('cancelled', 'superseded')"
+                                confirm="Annuler ce roster et révoquer les badges associés ?"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="event_id" readonly="state != 'draft'"/>
+                                <field name="sport_context_id" readonly="state != 'draft'"
+                                       domain="[('event_id', '=', event_id)]"/>
+                                <field name="list_type" readonly="state != 'draft'"/>
+                                <field name="version" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="author_id" readonly="1"/>
+                                <field name="confirmed_by_id" readonly="1"/>
+                                <field name="confirmed_at" readonly="1"/>
+                                <field name="state" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Quotas et effectifs">
+                            <group>
+                                <field name="quota_provisional_max" readonly="1"/>
+                                <field name="quota_final_max" readonly="1"/>
+                                <field name="quota_reserve_max" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="line_count" readonly="1"/>
+                                <field name="selected_count" readonly="1"/>
+                                <field name="reserve_count" readonly="1"/>
+                                <field name="withdrawn_count" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Personnes du roster" name="lines">
+                                <field name="line_ids" context="{'default_roster_id': id}">
+                                    <list editable="bottom">
+                                        <field name="roster_state" column_invisible="1"/>
+                                        <field name="list_type" column_invisible="1"/>
+                                        <field name="partner_id"/>
+                                        <field name="category_id"/>
+                                        <field name="role"/>
+                                        <field name="state"/>
+                                        <field name="dossier_id" readonly="1"/>
+                                        <field name="badge_id" readonly="1"/>
+                                        <button name="action_open_dossier" type="object" string="Dossier"
+                                                icon="fa-folder-open" invisible="dossier_id == False"/>
+                                        <button name="action_promote" type="object" string="Promouvoir"
+                                                icon="fa-level-up"
+                                                invisible="roster_state != 'confirmed' or list_type != 'final' or state != 'reserve'"/>
+                                        <button name="action_replace" type="object" string="Remplacer"
+                                                icon="fa-exchange"
+                                                invisible="roster_state != 'confirmed' or list_type != 'final' or state != 'selected'"/>
+                                        <button name="action_withdraw" type="object" string="Retirer"
+                                                icon="fa-times"
+                                                invisible="state in ('withdrawn', 'replaced')"/>
+                                        <field name="notes" optional="hide"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Notes de version" name="notes">
+                                <field name="note"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_accreditation_roster_line_form" model="ir.ui.view">
+            <field name="name">accreditation.roster.line.form</field>
+            <field name="model">accreditation.roster.line</field>
+            <field name="arch" type="xml">
+                <form string="Ligne de roster">
+                    <sheet>
+                        <group>
+                            <field name="roster_id"/>
+                            <field name="partner_id"/>
+                            <field name="category_id"/>
+                            <field name="role"/>
+                            <field name="state"/>
+                            <field name="dossier_id"/>
+                            <field name="badge_id"/>
+                            <field name="replaces_line_id" readonly="1"/>
+                            <field name="replaced_by_line_id" readonly="1"/>
+                            <field name="replacement_reason"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_roster" model="ir.actions.act_window">
+            <field name="name">Rosters</field>
+            <field name="res_model">accreditation.roster</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">Créer un roster</p>
+                <p>La liste provisoire crée les pré-dossiers. La liste finale confirmée déclenche les badges des personnes retenues et dont le dossier est approuvé.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

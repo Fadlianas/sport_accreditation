@@ -1,0 +1,446 @@
+<odoo>
+    <data>
+        <!-- Catégories -->
+        <record id="view_accreditation_category_list" model="ir.ui.view">
+            <field name="name">accreditation.category.list</field>
+            <field name="model">accreditation.category</field>
+            <field name="arch" type="xml">
+                <list string="Catégories d'accréditation">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="requires_photo"/>
+                    <field name="required_document_type_ids" widget="many2many_tags"/>
+                    <field name="default_zone_ids" widget="many2many_tags"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_category_form" model="ir.ui.view">
+            <field name="name">accreditation.category.form</field>
+            <field name="model">accreditation.category</field>
+            <field name="arch" type="xml">
+                <form string="Catégorie d'accréditation">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Athlète, staff, média..."/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="color"/>
+                                <field name="requires_photo"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="description" nolabel="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Documents requis" name="documents">
+                                <field name="required_document_type_ids" widget="many2many_tags"/>
+                            </page>
+                            <page string="Zones par défaut" name="zones">
+                                <field name="default_zone_ids" widget="many2many_tags"/>
+                            </page>
+                            <page string="Règles d'accès" name="rules">
+                                <field name="access_rule_ids">
+                                    <list editable="bottom">
+                                        <field name="zone_id"/>
+                                        <field name="valid_from"/>
+                                        <field name="valid_to"/>
+                                        <field name="access_level"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_category" model="ir.actions.act_window">
+            <field name="name">Catégories</field>
+            <field name="res_model">accreditation.category</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Types de documents -->
+        <record id="view_accreditation_document_type_list" model="ir.ui.view">
+            <field name="name">accreditation.document.type.list</field>
+            <field name="model">accreditation.document.type</field>
+            <field name="arch" type="xml">
+                <list string="Types de documents">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="requires_expiry"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_document_type_form" model="ir.ui.view">
+            <field name="name">accreditation.document.type.form</field>
+            <field name="model">accreditation.document.type</field>
+            <field name="arch" type="xml">
+                <form string="Type de document">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="requires_expiry"/>
+                            <field name="active"/>
+                            <field name="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_document_type" model="ir.actions.act_window">
+            <field name="name">Types de documents</field>
+            <field name="res_model">accreditation.document.type</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Sites -->
+        <record id="view_accreditation_site_list" model="ir.ui.view">
+            <field name="name">accreditation.site.list</field>
+            <field name="model">accreditation.site</field>
+            <field name="arch" type="xml">
+                <list string="Sites">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="event_id"/>
+                    <field name="address"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_site_form" model="ir.ui.view">
+            <field name="name">accreditation.site.form</field>
+            <field name="model">accreditation.site</field>
+            <field name="arch" type="xml">
+                <form string="Site">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="event_id"/>
+                            </group>
+                            <group>
+                                <field name="address"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Zones" name="zones">
+                                <field name="zone_ids">
+                                    <list>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="level"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_site" model="ir.actions.act_window">
+            <field name="name">Sites</field>
+            <field name="res_model">accreditation.site</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Zones -->
+        <record id="view_accreditation_zone_list" model="ir.ui.view">
+            <field name="name">accreditation.zone.list</field>
+            <field name="model">accreditation.zone</field>
+            <field name="arch" type="xml">
+                <list string="Zones">
+                    <field name="code"/>
+                    <field name="complete_name"/>
+                    <field name="site_id"/>
+                    <field name="event_id"/>
+                    <field name="level"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_zone_form" model="ir.ui.view">
+            <field name="name">accreditation.zone.form</field>
+            <field name="model">accreditation.zone</field>
+            <field name="arch" type="xml">
+                <form string="Zone">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="site_id"/>
+                                <field name="event_id"/>
+                            </group>
+                            <group>
+                                <field name="parent_id"/>
+                                <field name="level"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Règles d'accès" name="rules">
+                                <field name="access_rule_ids">
+                                    <list>
+                                        <field name="category_id"/>
+                                        <field name="valid_from"/>
+                                        <field name="valid_to"/>
+                                        <field name="access_level"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="notes"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_zone" model="ir.actions.act_window">
+            <field name="name">Zones</field>
+            <field name="res_model">accreditation.zone</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Règles d'accès -->
+        <record id="view_accreditation_access_rule_list" model="ir.ui.view">
+            <field name="name">accreditation.access.rule.list</field>
+            <field name="model">accreditation.access.rule</field>
+            <field name="arch" type="xml">
+                <list string="Règles d'accès">
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="zone_id"/>
+                    <field name="valid_from"/>
+                    <field name="valid_to"/>
+                    <field name="access_level"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_access_rule_form" model="ir.ui.view">
+            <field name="name">accreditation.access.rule.form</field>
+            <field name="model">accreditation.access.rule</field>
+            <field name="arch" type="xml">
+                <form string="Règle d'accès">
+                    <sheet>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="zone_id"/>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="access_level"/>
+                            <field name="active"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_access_rule" model="ir.actions.act_window">
+            <field name="name">Règles d'accès</field>
+            <field name="res_model">accreditation.access.rule</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Modèles de badge -->
+        <record id="view_accreditation_badge_template_list" model="ir.ui.view">
+            <field name="name">accreditation.badge.template.list</field>
+            <field name="model">accreditation.badge.template</field>
+            <field name="arch" type="xml">
+                <list string="Modèles de badge">
+                    <field name="name"/>
+                    <field name="event_id"/>
+                    <field name="category_id"/>
+                    <field name="language"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_badge_template_form" model="ir.ui.view">
+            <field name="name">accreditation.badge.template.form</field>
+            <field name="model">accreditation.badge.template</field>
+            <field name="arch" type="xml">
+                <form string="Modèle de badge">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="event_id"/>
+                                <field name="category_id"/>
+                                <field name="language"/>
+                            </group>
+                            <group>
+                                <field name="background_color"/>
+                                <field name="header_text"/>
+                                <field name="footer_text"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="logo" widget="image"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_badge_template" model="ir.actions.act_window">
+            <field name="name">Modèles de badge</field>
+            <field name="res_model">accreditation.badge.template</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Quotas -->
+        <record id="view_accreditation_quota_list" model="ir.ui.view">
+            <field name="name">accreditation.quota.list</field>
+            <field name="model">accreditation.quota</field>
+            <field name="arch" type="xml">
+                <list string="Quotas (mock Inscription Sportive)">
+                    <field name="name"/>
+                    <field name="event_id"/>
+                    <field name="provisional_max"/>
+                    <field name="final_max"/>
+                    <field name="reserve_max"/>
+                    <field name="external_id"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_quota_form" model="ir.ui.view">
+            <field name="name">accreditation.quota.form</field>
+            <field name="model">accreditation.quota</field>
+            <field name="arch" type="xml">
+                <form string="Quota">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            Données mock représentant le quota fourni par Inscription Sportive.
+                        </div>
+                        <group>
+                            <group>
+                                <field name="event_id"/>
+                                <field name="sport"/>
+                                <field name="discipline"/>
+                                <field name="competition"/>
+                            </group>
+                            <group>
+                                <field name="provisional_max"/>
+                                <field name="final_max"/>
+                                <field name="reserve_max"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <group string="Traçabilité">
+                            <field name="external_id"/>
+                            <field name="source"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_quota" model="ir.actions.act_window">
+            <field name="name">Quotas (mock)</field>
+            <field name="res_model">accreditation.quota</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Cadres sportifs (mock) -->
+        <record id="view_accreditation_sport_context_list" model="ir.ui.view">
+            <field name="name">accreditation.sport_context.list</field>
+            <field name="model">accreditation.sport_context</field>
+            <field name="arch" type="xml">
+                <list string="Cadres sportifs (mock Inscription Sportive)">
+                    <field name="name"/>
+                    <field name="event_id"/>
+                    <field name="sport"/>
+                    <field name="competition_name"/>
+                    <field name="quota_final_max"/>
+                    <field name="engagement_state"/>
+                    <field name="external_id"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_accreditation_sport_context_form" model="ir.ui.view">
+            <field name="name">accreditation.sport_context.form</field>
+            <field name="model">accreditation.sport_context</field>
+            <field name="arch" type="xml">
+                <form string="Cadre sportif (mock)">
+                    <sheet>
+                        <div class="alert alert-info" role="alert">
+                            Données mock du module Inscription Sportive : équipe, compétition, sport et quota.
+                            Le roster nominatif est saisi dans Accréditation.
+                        </div>
+                        <div class="oe_title">
+                            <h1><field name="team_name" placeholder="Nom de l'équipe / délégation"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="event_id"/>
+                                <field name="external_id"/>
+                                <field name="delegation_name"/>
+                                <field name="competition_name"/>
+                                <field name="engagement_state"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="sport"/>
+                                <field name="discipline"/>
+                                <field name="quota_id"/>
+                                <field name="quota_provisional_max"/>
+                                <field name="quota_final_max"/>
+                                <field name="quota_reserve_max"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="delegation_user_ids" widget="many2many_tags"/>
+                            <field name="notes"/>
+                        </group>
+                        <notebook>
+                            <page string="Rosters" name="rosters">
+                                <field name="roster_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="list_type"/>
+                                        <field name="version"/>
+                                        <field name="state"/>
+                                        <field name="confirmed_at"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_sport_context" model="ir.actions.act_window">
+            <field name="name">Cadres sportifs (mock)</field>
+            <field name="res_model">accreditation.sport_context</field>
+            <field name="view_mode">list,form</field>
+        </record>
+    </data>
+</odoo>

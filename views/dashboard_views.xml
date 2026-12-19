@@ -1,0 +1,75 @@
+<odoo>
+    <data>
+        <record id="view_accreditation_dashboard_form" model="ir.ui.view">
+            <field name="name">accreditation.dashboard.form</field>
+            <field name="model">accreditation.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Tableau de bord Accréditation">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_open_dossiers" type="object" class="oe_stat_button" icon="fa-folder">
+                                <field name="dossier_total" widget="statinfo" string="Dossiers"/>
+                            </button>
+                            <button name="action_open_pre_dossiers" type="object" class="oe_stat_button" icon="fa-file-o">
+                                <field name="dossier_pre" widget="statinfo" string="Pré-dossiers"/>
+                            </button>
+                            <button name="action_open_ready_dossiers" type="object" class="oe_stat_button" icon="fa-hourglass-half">
+                                <field name="dossier_ready" widget="statinfo" string="Prêts à décider"/>
+                            </button>
+                            <button name="action_open_approved_dossiers" type="object" class="oe_stat_button" icon="fa-check-circle">
+                                <field name="dossier_approved" widget="statinfo" string="Approuvés"/>
+                            </button>
+                            <button name="action_open_badges" type="object" class="oe_stat_button" icon="fa-id-card">
+                                <field name="badge_total" widget="statinfo" string="Badges"/>
+                            </button>
+                            <button name="action_open_active_badges" type="object" class="oe_stat_button" icon="fa-check">
+                                <field name="badge_active" widget="statinfo" string="Badges actifs"/>
+                            </button>
+                            <button name="action_open_pending_badges" type="object" class="oe_stat_button" icon="fa-print">
+                                <field name="badge_to_process" widget="statinfo" string="À traiter"/>
+                            </button>
+                            <button name="action_open_final_rosters" type="object" class="oe_stat_button" icon="fa-list">
+                                <field name="final_lists" widget="statinfo" string="Listes finales"/>
+                            </button>
+                            <button name="action_open_scans" type="object" class="oe_stat_button" icon="fa-exchange">
+                                <field name="scan_total" widget="statinfo" string="Scans"/>
+                            </button>
+                            <button name="action_open_denied_scans" type="object" class="oe_stat_button" icon="fa-ban">
+                                <field name="scan_denied" widget="statinfo" string="Refus d'accès"/>
+                            </button>
+                            <button name="action_open_blacklist" type="object" class="oe_stat_button" icon="fa-user-times">
+                                <field name="blacklist_active" widget="statinfo" string="Liste noire"/>
+                            </button>
+                            <button name="action_open_providers" type="object" class="oe_stat_button" icon="fa-building">
+                                <field name="provider_total" widget="statinfo" string="Prestataires"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>Tableau de bord Accréditation</h1>
+                        </div>
+                        <div class="alert alert-info" role="alert">
+                            <strong>Flux :</strong> liste provisoire (pré-dossiers, aucun badge) →
+                            liste finale confirmée → dossiers approuvés → badges → contrôle d'accès aux zones.
+                        </div>
+                        <group>
+                            <group string="Dossiers">
+                                <field name="dossier_refused" readonly="1"/>
+                                <field name="dossier_cancelled" readonly="1"/>
+                            </group>
+                            <group string="Badges et audit">
+                                <field name="badge_revoked" readonly="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_accreditation_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de bord</field>
+            <field name="res_model">accreditation.dashboard</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+        </record>
+    </data>
+</odoo>

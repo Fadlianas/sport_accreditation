@@ -1,0 +1,92 @@
+<odoo>
+    <template id="report_badge">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <div class="page" style="font-family: Helvetica, Arial, sans-serif; color: #12243d; page-break-after: always;">
+                    <div style="width: 94mm; min-height: 132mm; margin: 0 auto; border: 1px solid #d9e2ef; border-radius: 4mm; overflow: hidden; background: #ffffff;">
+                        <div t-attf-style="background-color: {{ (doc.template_id and doc.template_id.background_color) or doc.category_id.color or '#1F3864' }}; color: #ffffff; padding: 5mm 6mm 4mm 6mm;">
+                            <div style="font-size: 7.5pt; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.9;">
+                                <span t-field="doc.event_id.name"/>
+                            </div>
+                            <div style="font-size: 15pt; font-weight: bold; margin-top: 2mm; line-height: 1.1;">
+                                <t t-if="doc.template_id and doc.template_id.header_text">
+                                    <span t-field="doc.template_id.header_text"/>
+                                </t>
+                                <t t-else="">
+                                    ACCÈS ÉVÉNEMENT
+                                </t>
+                            </div>
+                        </div>
+
+                        <div style="padding: 5mm 6mm 4mm 6mm;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="width: 30mm; vertical-align: top;">
+                                        <img t-if="doc.dossier_id.photo"
+                                             t-att-src="image_data_uri(doc.dossier_id.photo)"
+                                             style="width: 26mm; height: 32mm; object-fit: cover; border: 1px solid #d9e2ef; border-radius: 2mm;"/>
+                                        <div t-else="" style="width: 26mm; height: 32mm; border: 1px solid #d9e2ef; border-radius: 2mm; background: #f3f6fb; text-align: center; line-height: 32mm; color: #8a99ad; font-size: 8pt;">PHOTO</div>
+                                    </td>
+                                    <td style="vertical-align: top; padding-left: 4mm;">
+                                        <div style="font-size: 8pt; color: #6b7b91; text-transform: uppercase; letter-spacing: 0.8px;">Titulaire</div>
+                                        <div style="font-size: 14pt; font-weight: bold; line-height: 1.15; margin-top: 1mm;">
+                                            <span t-field="doc.partner_id.name"/>
+                                        </div>
+                                        <div style="font-size: 9pt; margin-top: 2mm; color: #31527d;">
+                                            <span t-field="doc.category_id.name"/>
+                                        </div>
+                                        <div t-if="doc.sport_context_id" style="font-size: 8pt; margin-top: 1mm; color: #6b7b91;">
+                                            <span t-field="doc.sport_context_id.team_name"/>
+                                        </div>
+                                        <div style="margin-top: 3mm; font-size: 8pt;">
+                                            <span style="color: #6b7b91;">N° </span>
+                                            <span t-field="doc.badge_number" style="font-weight: bold;"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div style="padding: 0 6mm 4mm 6mm;">
+                            <div style="border-top: 1px solid #e3e9f2; padding-top: 3mm;">
+                                <div style="font-size: 7.5pt; color: #6b7b91; text-transform: uppercase; letter-spacing: 0.8px;">Zones autorisées</div>
+                                <div style="font-size: 8.5pt; margin-top: 1mm; line-height: 1.3;">
+                                    <span t-field="doc.zone_names"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px solid #e3e9f2; background: #f7f9fc; padding: 4mm 6mm;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <td style="vertical-align: middle;">
+                                        <div style="font-size: 7.5pt; color: #6b7b91; text-transform: uppercase; letter-spacing: 0.8px;">Validité</div>
+                                        <div style="font-size: 8.5pt; margin-top: 1mm;">
+                                            <span t-field="doc.valid_from"/> — <span t-field="doc.valid_to"/>
+                                        </div>
+                                        <div style="font-size: 9.5pt; font-weight: bold; margin-top: 2mm; color: #1F3864;">Badge nominatif</div>
+                                        <div style="font-size: 7pt; color: #6b7b91; margin-top: 1mm;">Personnel, non transférable. Contrôle par QR.</div>
+                                    </td>
+                                    <td style="width: 30mm; text-align: right; vertical-align: middle;">
+                                        <img t-attf-src="/report/barcode/QR/{{ doc.token }}?width=110&amp;height=110&amp;quiet=0"
+                                             alt="QR du badge"
+                                             style="width: 27mm; height: 27mm;"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div style="padding: 3mm 6mm; background: #1F3864; color: #ffffff; font-size: 7.5pt; text-align: center; letter-spacing: 0.6px;">
+                            <t t-if="doc.template_id and doc.template_id.footer_text">
+                                <span t-field="doc.template_id.footer_text"/>
+                            </t>
+                            <t t-else="">
+                                Système d'Accréditation
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
