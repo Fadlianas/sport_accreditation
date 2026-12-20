@@ -89,15 +89,15 @@
                                         <field name="dossier_id" readonly="1"/>
                                         <field name="badge_id" readonly="1"/>
                                         <button name="action_open_dossier" type="object" string="Dossier"
-                                                icon="fa-folder-open" invisible="dossier_id == False"/>
+                                                icon="folder_open" invisible="dossier_id == False"/>
                                         <button name="action_promote" type="object" string="Promouvoir"
-                                                icon="fa-level-up"
+                                                icon="arrow_upward"
                                                 invisible="roster_state != 'confirmed' or list_type != 'final' or state != 'reserve'"/>
                                         <button name="action_replace" type="object" string="Remplacer"
-                                                icon="fa-exchange"
+                                                icon="swap_horiz"
                                                 invisible="roster_state != 'confirmed' or list_type != 'final' or state != 'selected'"/>
                                         <button name="action_withdraw" type="object" string="Retirer"
-                                                icon="fa-times"
+                                                icon="close"
                                                 invisible="state in ('withdrawn', 'replaced')"/>
                                         <field name="notes" optional="hide"/>
                                     </list>

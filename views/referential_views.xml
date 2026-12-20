@@ -316,7 +316,7 @@
             <field name="name">accreditation.quota.list</field>
             <field name="model">accreditation.quota</field>
             <field name="arch" type="xml">
-                <list string="Quotas (mock Inscription Sportive)">
+                <list string="Quotas — données mock Inscription Sportive">
                     <field name="name"/>
                     <field name="event_id"/>
                     <field name="provisional_max"/>
@@ -361,17 +361,17 @@
         </record>
 
         <record id="action_accreditation_quota" model="ir.actions.act_window">
-            <field name="name">Quotas (mock)</field>
+            <field name="name">Quotas</field>
             <field name="res_model">accreditation.quota</field>
             <field name="view_mode">list,form</field>
         </record>
 
-        <!-- Cadres sportifs (mock) -->
+        <!-- Cadres sportifs (données mock Inscription Sportive) -->
         <record id="view_accreditation_sport_context_list" model="ir.ui.view">
             <field name="name">accreditation.sport_context.list</field>
             <field name="model">accreditation.sport_context</field>
             <field name="arch" type="xml">
-                <list string="Cadres sportifs (mock Inscription Sportive)">
+                <list string="Cadres sportifs — données mock Inscription Sportive">
                     <field name="name"/>
                     <field name="event_id"/>
                     <field name="sport"/>
@@ -388,7 +388,7 @@
             <field name="name">accreditation.sport_context.form</field>
             <field name="model">accreditation.sport_context</field>
             <field name="arch" type="xml">
-                <form string="Cadre sportif (mock)">
+                <form string="Cadre sportif">
                     <sheet>
                         <div class="alert alert-info" role="alert">
                             Données mock du module Inscription Sportive : équipe, compétition, sport et quota.
@@ -438,7 +438,7 @@
         </record>
 
         <record id="action_accreditation_sport_context" model="ir.actions.act_window">
-            <field name="name">Cadres sportifs (mock)</field>
+            <field name="name">Cadres sportifs</field>
             <field name="res_model">accreditation.sport_context</field>
             <field name="view_mode">list,form</field>
         </record>

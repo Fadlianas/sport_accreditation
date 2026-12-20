@@ -161,14 +161,14 @@
                   groups="sport_accreditation.group_accreditation_manager"/>
 
         <menuitem id="menu_accreditation_config_quota"
-                  name="Quotas (mock)"
+                  name="Quotas"
                   sequence="80"
                   parent="menu_accreditation_configuration"
                   action="sport_accreditation.action_accreditation_quota"
                   groups="sport_accreditation.group_accreditation_manager"/>
 
         <menuitem id="menu_accreditation_config_sport_context"
-                  name="Cadres sportifs (mock)"
+                  name="Cadres sportifs"
                   sequence="90"
                   parent="menu_accreditation_configuration"
                   action="sport_accreditation.action_accreditation_sport_context"

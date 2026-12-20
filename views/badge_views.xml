@@ -61,7 +61,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_open_dossier" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <button name="action_open_dossier" type="object" class="oe_stat_button" icon="folder_open">
                                 <field name="scan_count" widget="statinfo" string="Scans"/>
                             </button>
                         </div>

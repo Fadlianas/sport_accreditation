@@ -4,62 +4,183 @@
             <field name="name">accreditation.dashboard.form</field>
             <field name="model">accreditation.dashboard</field>
             <field name="arch" type="xml">
-                <form string="Tableau de bord Accréditation">
+                <form string="Tableau de bord Accréditation" class="acc_dashboard" create="0" edit="0" delete="0">
                     <sheet>
-                        <div class="oe_button_box" name="button_box">
-                            <button name="action_open_dossiers" type="object" class="oe_stat_button" icon="fa-folder">
-                                <field name="dossier_total" widget="statinfo" string="Dossiers"/>
-                            </button>
-                            <button name="action_open_pre_dossiers" type="object" class="oe_stat_button" icon="fa-file-o">
-                                <field name="dossier_pre" widget="statinfo" string="Pré-dossiers"/>
-                            </button>
-                            <button name="action_open_ready_dossiers" type="object" class="oe_stat_button" icon="fa-hourglass-half">
-                                <field name="dossier_ready" widget="statinfo" string="Prêts à décider"/>
-                            </button>
-                            <button name="action_open_approved_dossiers" type="object" class="oe_stat_button" icon="fa-check-circle">
-                                <field name="dossier_approved" widget="statinfo" string="Approuvés"/>
-                            </button>
-                            <button name="action_open_badges" type="object" class="oe_stat_button" icon="fa-id-card">
-                                <field name="badge_total" widget="statinfo" string="Badges"/>
-                            </button>
-                            <button name="action_open_active_badges" type="object" class="oe_stat_button" icon="fa-check">
-                                <field name="badge_active" widget="statinfo" string="Badges actifs"/>
-                            </button>
-                            <button name="action_open_pending_badges" type="object" class="oe_stat_button" icon="fa-print">
-                                <field name="badge_to_process" widget="statinfo" string="À traiter"/>
-                            </button>
-                            <button name="action_open_final_rosters" type="object" class="oe_stat_button" icon="fa-list">
-                                <field name="final_lists" widget="statinfo" string="Listes finales"/>
-                            </button>
-                            <button name="action_open_scans" type="object" class="oe_stat_button" icon="fa-exchange">
-                                <field name="scan_total" widget="statinfo" string="Scans"/>
-                            </button>
-                            <button name="action_open_denied_scans" type="object" class="oe_stat_button" icon="fa-ban">
-                                <field name="scan_denied" widget="statinfo" string="Refus d'accès"/>
-                            </button>
-                            <button name="action_open_blacklist" type="object" class="oe_stat_button" icon="fa-user-times">
-                                <field name="blacklist_active" widget="statinfo" string="Liste noire"/>
-                            </button>
-                            <button name="action_open_providers" type="object" class="oe_stat_button" icon="fa-building">
-                                <field name="provider_total" widget="statinfo" string="Prestataires"/>
-                            </button>
+                        <div class="acc_hero">
+                            <div class="acc_hero_brand">
+                                <img class="acc_hero_logo" src="/sport_accreditation/static/description/icon.png" alt="Système d'Accréditation"/>
+                                <div>
+                                    <div class="acc_hero_eyebrow">Système d'accréditation</div>
+                                    <h1>Tableau de bord</h1>
+                                    <p>Pilotez les dossiers, les badges et les contrôles d'accès de vos événements sportifs.</p>
+                                </div>
+                            </div>
+                            <div class="acc_hero_actions">
+                                <button type="object" name="action_open_scan_wizard" class="acc_btn acc_btn_light">
+                                    <i class="oi" data-icon="qr_code_scanner" title="Contrôle d'accès"/> Contrôle d'accès
+                                </button>
+                                <button type="object" name="action_open_audit_log" class="acc_btn acc_btn_ghost">
+                                    <i class="oi" data-icon="verified_user" title="Journal d'audit"/> Journal d'audit
+                                </button>
+                            </div>
                         </div>
-                        <div class="oe_title">
-                            <h1>Tableau de bord Accréditation</h1>
+
+                        <div class="acc_section">
+                            <div class="acc_section_title">Dossiers d'accréditation</div>
+                            <div class="acc_kpi_grid acc_kpi_grid_3">
+                                <button type="object" name="action_open_dossiers" class="acc_kpi acc_kpi_blue">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="folder" title="Dossiers"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="dossier_total" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Dossiers</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_pre_dossiers" class="acc_kpi acc_kpi_amber">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="description" title="Pré-dossiers"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="dossier_pre" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Pré-dossiers</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_ready_dossiers" class="acc_kpi acc_kpi_purple">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="hourglass_top" title="Prêts à décider"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="dossier_ready" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Prêts à décider</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_approved_dossiers" class="acc_kpi acc_kpi_green">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="check_circle" title="Approuvés"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="dossier_approved" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Approuvés</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_refused_dossiers" class="acc_kpi acc_kpi_red">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="cancel" title="Refus"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="dossier_refused" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Refusés</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_cancelled_dossiers" class="acc_kpi acc_kpi_slate">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="block" title="Annulés"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="dossier_cancelled" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Annulés</span>
+                                    </span>
+                                </button>
+                            </div>
                         </div>
-                        <div class="alert alert-info" role="alert">
-                            <strong>Flux :</strong> liste provisoire (pré-dossiers, aucun badge) →
-                            liste finale confirmée → dossiers approuvés → badges → contrôle d'accès aux zones.
+
+                        <div class="acc_section">
+                            <div class="acc_section_title">Badges</div>
+                            <div class="acc_kpi_grid">
+                                <button type="object" name="action_open_badges" class="acc_kpi acc_kpi_blue">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="badge" title="Badges"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="badge_total" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Badges</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_active_badges" class="acc_kpi acc_kpi_green">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="task_alt" title="Badges actifs"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="badge_active" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Badges actifs</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_pending_badges" class="acc_kpi acc_kpi_amber">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="print" title="À imprimer / remettre"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="badge_to_process" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">À imprimer / remettre</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_revoked_badges" class="acc_kpi acc_kpi_red">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="undo" title="Badges révoqués / remplacés"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="badge_revoked" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Badges révoqués / remplacés</span>
+                                    </span>
+                                </button>
+                            </div>
                         </div>
-                        <group>
-                            <group string="Dossiers">
-                                <field name="dossier_refused" readonly="1"/>
-                                <field name="dossier_cancelled" readonly="1"/>
-                            </group>
-                            <group string="Badges et audit">
-                                <field name="badge_revoked" readonly="1"/>
-                            </group>
-                        </group>
+
+                        <div class="acc_section">
+                            <div class="acc_section_title">Contrôles et pilotage</div>
+                            <div class="acc_kpi_grid acc_kpi_grid_3">
+                                <button type="object" name="action_open_scans" class="acc_kpi acc_kpi_blue">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="swap_horiz" title="Scans enregistrés"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="scan_total" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Scans enregistrés</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_denied_scans" class="acc_kpi acc_kpi_red">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="cancel" title="Refus"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="scan_denied" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Refus d'accès</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_blacklist" class="acc_kpi acc_kpi_red">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="person_off" title="Liste noire active"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="blacklist_active" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Liste noire active</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_final_rosters" class="acc_kpi acc_kpi_purple">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="format_list_bulleted" title="Listes finales confirmées"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="final_lists" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Listes finales confirmées</span>
+                                    </span>
+                                </button>
+                                <button type="object" name="action_open_providers" class="acc_kpi acc_kpi_slate">
+                                    <span class="acc_kpi_icon"><i class="oi" data-icon="business" title="Prestataires"/></span>
+                                    <span class="acc_kpi_body">
+                                        <field name="provider_total" class="acc_kpi_value"/>
+                                        <span class="acc_kpi_label">Prestataires</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="acc_section">
+                            <div class="acc_section_title">Flux d'accréditation</div>
+                            <div class="acc_steps">
+                                <div class="acc_step">
+                                    <span class="acc_step_num">1</span>
+                                    <div>
+                                        <strong>Roster provisoire</strong>
+                                        <span>Pré-dossiers uniquement, aucun badge émis.</span>
+                                    </div>
+                                </div>
+                                <div class="acc_step">
+                                    <span class="acc_step_num">2</span>
+                                    <div>
+                                        <strong>Liste finale confirmée</strong>
+                                        <span>Les personnes retenues ou approuvées reçoivent leur badge.</span>
+                                    </div>
+                                </div>
+                                <div class="acc_step">
+                                    <span class="acc_step_num">3</span>
+                                    <div>
+                                        <strong>Contrôle d'accès</strong>
+                                        <span>Scan du QR, vérification du badge, des dates et des zones.</span>
+                                    </div>
+                                </div>
+                                <div class="acc_step">
+                                    <span class="acc_step_num">4</span>
+                                    <div>
+                                        <strong>Remplacement et audit</strong>
+                                        <span>Réémission tracée, révocation et journal d'audit complet.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </sheet>
                 </form>
             </field>

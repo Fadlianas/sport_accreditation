@@ -20,7 +20,7 @@ pouvoir être remplacés par les données réelles des autres modules.
     'author': "Projet ERP — Groupe 3",
     'website': "https://github.com/",
     'category': 'Operations/Event Management',
-    'version': '1.0.0',
+    'version': '1.1.0',
     'license': 'LGPL-3',
     'depends': ['base', 'mail', 'web'],
     'data': [
@@ -47,6 +47,14 @@ pouvoir être remplacés par les données réelles des autres modules.
     'demo': [
         'demo/demo.xml',
     ],
+    'assets': {
+        'web._assets_primary_variables': [
+            'sport_accreditation/static/src/scss/primary_variables.scss',
+        ],
+        'web.assets_backend': [
+            'sport_accreditation/static/src/scss/accreditation.scss',
+        ],
+    },
     'post_init_hook': 'post_init_hook',
     'installable': True,
     'application': True,

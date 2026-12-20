@@ -236,6 +236,15 @@ La réponse contient `ok`, `result` (`granted`/`denied`), `reason`, `scan_id`, `
 
 ---
 
+## Interface, icône et nettoyage (v1.1.0)
+
+- **Thème léger** : palette bleu profond / blanc, accents rouge et violet, navbar plus lisible, feuilles de formulaire arrondies, survol de listes plus doux. Le thème reste volontairement sobre et ne remplace pas l'interface Odoo.
+- **Tableau de bord refondu** : en-tête de marque, cartes d'indicateurs cliquables, raccourcis contrôle d'accès / audit et rappel du flux d'accréditation.
+- **Icône** : `static/description/icon.png` doit être carrée (512 × 512 recommandé). Le passage en 1.1.0 contient une migration qui recalcule `web_icon_data` du menu racine. Après un changement d'icône : mettre à jour le module, redémarrer Odoo et forcer le rafraîchissement du navigateur (Ctrl+F5 ou navigation privée) ; le cache PWA peut conserver l'ancienne icône.
+- **Nettoyage de la base `main`** : les modules de bot et connecteurs non nécessaires (`mail_bot`, `google_gmail`, `microsoft_outlook`, `sms`, `privacy_lookup`, `partner_autocomplete`, `auth_signup`, `phone_validation`, `iap_mail`, `auth_totp_mail`) ont été désinstallés. `mail` est conservé car le module l'utilise pour le chatter et les activités.
+
+---
+
 ## Tests automatisés
 
 Les tests sont dans `tests/test_accreditation.py` (7 tests) :

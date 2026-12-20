@@ -21,6 +21,11 @@ class AccreditationDashboard(models.TransientModel):
     scan_denied = fields.Integer(string="Refus d'accès", compute='_compute_stats')
     blacklist_active = fields.Integer(string="Liste noire", compute='_compute_stats')
 
+    @api.depends_context('lang')
+    def _compute_display_name(self):
+        for dash in self:
+            dash.display_name = "Tableau de bord"
+
     @api.depends()
     def _compute_stats(self):
         Dossier = self.env['accreditation.dossier']
@@ -76,6 +81,12 @@ class AccreditationDashboard(models.TransientModel):
     def action_open_approved_dossiers(self):
         return self._open_dossiers("Dossiers approuvés", [('state', '=', 'approved')])
 
+    def action_open_refused_dossiers(self):
+        return self._open_dossiers("Dossiers refusés", [('state', '=', 'refused')])
+
+    def action_open_cancelled_dossiers(self):
+        return self._open_dossiers("Dossiers annulés", [('state', '=', 'cancelled')])
+
     def action_open_badges(self):
         return self._open_badges("Badges", [])
 
@@ -84,6 +95,9 @@ class AccreditationDashboard(models.TransientModel):
 
     def action_open_pending_badges(self):
         return self._open_badges("Badges à traiter", [('state', 'in', ['draft', 'to_print', 'printed', 'issued'])])
+
+    def action_open_revoked_badges(self):
+        return self._open_badges("Badges révoqués / remplacés", [('state', 'in', ['revoked', 'replaced'])])
 
     def action_open_final_rosters(self):
         return {
@@ -127,3 +141,13 @@ class AccreditationDashboard(models.TransientModel):
             'res_model': 'accreditation.provider',
             'view_mode': 'list,form',
         }
+
+    def action_open_scan_wizard(self):
+        return self.env['ir.actions.actions']._for_xml_id(
+            'sport_accreditation.action_accreditation_scan_wizard'
+        )
+
+    def action_open_audit_log(self):
+        return self.env['ir.actions.actions']._for_xml_id(
+            'sport_accreditation.action_accreditation_audit_log'
+        )

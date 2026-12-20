@@ -48,7 +48,7 @@
                     </header>
                     <sheet>
                         <div class="oe_button_box" name="button_box">
-                            <button name="action_view_badges" type="object" class="oe_stat_button" icon="fa-id-card">
+                            <button name="action_view_badges" type="object" class="oe_stat_button" icon="badge">
                                 <field name="badge_count" widget="statinfo" string="Badges"/>
                             </button>
                         </div>
@@ -103,9 +103,9 @@
                                         <field name="verified_by_id" readonly="1"/>
                                         <field name="verified_on" readonly="1"/>
                                         <button name="action_validate" type="object" string="Valider"
-                                                icon="fa-check" invisible="state == 'valid'"/>
+                                                icon="check" invisible="state == 'valid'"/>
                                         <button name="action_reject" type="object" string="Rejeter"
-                                                icon="fa-times" invisible="state == 'rejected'"/>
+                                                icon="close" invisible="state == 'rejected'"/>
                                     </list>
                                 </field>
                             </page>
