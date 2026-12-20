@@ -4,6 +4,8 @@ Module Odoo 20 de gestion de l'accréditation d'un événement sportif : roster 
 
 Le module est autonome : les données fournies normalement par les autres briques du projet (Inscription Sportive, RH & Volontaires, etc.) sont **simulées dans le module** pour la démonstration. Elles sont isolées afin de pouvoir être remplacées ultérieurement par les données réelles, sans changer les objets métier de l'accréditation. `res.partner` reste le point d'ancrage de l'identité des personnes.
 
+> **Documentation :** voir [`docs/README.md`](docs/README.md) pour l'index complet, et [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) pour l'architecture, le modèle de données, les API, les données mockées et les choix d'implémentation.
+
 ---
 
 ## Périmètre fonctionnel
