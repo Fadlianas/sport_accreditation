@@ -3,13 +3,16 @@
 Odoo expose l'icône d'une application dans la liste des Apps via le champ
 `ir.module.module.icon`, servi comme fichier statique avec un cache navigateur
 d'une semaine. Pour que le remplacement de l'icône soit visible immédiatement,
-le module utilise une URL suffixée (`?v=...`). Ce petit héritage retire la
-query string avant la lecture du fichier pour que le champ binaire
-`icon_image` continue de fonctionner normalement.
-"""
-from textwrap import dedent
+le module utilise une URL suffixée (`?v=...`).
 
+`update_list()` réécrit normalement `icon` avec la valeur du manifeste (sans
+query string) à chaque mise à jour de la liste des applications. On réapplique
+donc l'URL versionnée après l'appel standard. Le petit héritage de
+`_get_icon_image()` retire la query string avant la lecture du fichier pour que
+le champ binaire `icon_image` continue de fonctionner normalement.
+"""
 from odoo import api, models
+from odoo.addons.sport_accreditation.hooks import refresh_module_icon
 from odoo.modules.module import Manifest
 from odoo.tools import BinaryBytes
 from odoo.tools.business_data import get_flag
@@ -19,30 +22,17 @@ from odoo.tools.misc import file_open
 class IrModuleModule(models.Model):
     _inherit = 'ir.module.module'
 
-    @staticmethod
-    def get_values_from_terp(terp):
-        # Reprend la conversion standard d'Odoo et versionne uniquement l'icône
-        # de ce module pour contourner son cache statique de 7 jours.
-        values = {
-            'description': dedent(terp.get('description', '')),
-            'shortdesc': terp.get('name', ''),
-            'author': terp.get('author', 'Unknown'),
-            'maintainer': terp.get('maintainer', False),
-            'contributors': ', '.join(terp.get('contributors', [])) or False,
-            'website': terp.get('website', ''),
-            'license': terp.get('license', 'LGPL-3'),
-            'sequence': terp.get('sequence', 100),
-            'application': terp.get('application', False),
-            'auto_install': terp.get('auto_install', False) is not False,
-            'icon': terp.get('icon', False),
-            'summary': terp.get('summary', ''),
-            'url': terp.get('url') or terp.get('live_test_url', ''),
-            'to_buy': False,
-            'iap_paid_service': terp.get('iap_paid_service', False),
-        }
-        if terp.get('name') == 'sport_accreditation':
-            values['icon'] = '/sport_accreditation/static/description/icon.png?v=1.2.0'
-        return values
+    @api.model
+    def update_list(self):
+        res = super().update_list()
+        refresh_module_icon(self.env)
+        return res
+
+    @api.model
+    def refresh_sport_accreditation_icon(self):
+        """Appelé par les données du module pour rafraîchir l'icône à chaque mise à jour."""
+        refresh_module_icon(self.env)
+        return True
 
     @api.depends('icon')
     def _get_icon_image(self):

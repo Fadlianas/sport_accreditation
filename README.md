@@ -54,7 +54,7 @@ Depuis GitHub : **Code → Download ZIP**, puis extraire l'archive dans `<chemin
 ## Prérequis et installation
 
 - **Odoo** : 20.0
-- **Version du module** : 1.2.1 (branche `main`, tag `v1.2.1`)
+- **Version du module** : 1.2.2 (branche `main`, tag `v1.2.2`)
 - **Dépendances** : `base`, `web` (déjà présents dans Odoo). Le module n'installe pas `mail` et n'ajoute donc pas l'application Discuss.
 - **Dossier d'addons** : le dossier parent de `sport_accreditation` doit être déclaré dans `addons_path` (ne pas pointer directement sur le dossier du module).
 
@@ -324,8 +324,14 @@ La réponse contient `ok`, `result` (`granted`/`denied`), `reason`, `scan_id`, `
 
 - **Aucune modification globale d'Odoo** : le thème, la barre de navigation, les feuilles de formulaire et les listes Odoo restent ceux d'origine. Les styles du module sont tous portés par `.acc_dashboard` et ne s'appliquent qu'au tableau de bord.
 - **Tableau de bord Kanban** : vraie vue `<kanban>` Odoo, groupée par section, avec cartes compactes inspirées des interfaces de travail minimalistes (fond neutre, filets fins, chiffres en monospace, accents rares). Les icônes des raccourcis sont des SVG dédiés au module, pas des icônes Odoo génériques. Les 15 indicateurs et les 2 actions sont cliquables ; le flux d'accréditation est rappelé dans une carte dédiée.
-- **Icône** : `static/description/icon.png` reste l'icône fournie par le projet, inchangée. Pour éviter le cache navigateur de 7 jours sur les fichiers statiques, l'URL de l'icône de l'application est versionnée (`.../icon.png?v=1.2.0`) et le `web_icon_data` du menu racine est recalculé par la migration 1.2.0. Si l'icône est remplacée plus tard, incrémenter le suffixe de version dans `hooks.py` et dans la migration, puis mettre à jour le module.
+- **Icône** : `static/description/icon.png` reste l'icône fournie par le projet, inchangée. Pour éviter le cache navigateur de 7 jours sur les fichiers statiques, l'URL de l'icône de l'application est versionnée (`.../icon.png?v=1.2.2`) et l'icône du menu racine est reconstruite depuis le fichier. L'URL versionnée est réappliquée après chaque `update_list()` et lors des mises à jour du module. Si l'icône est remplacée plus tard, incrémenter le suffixe de version dans `hooks.py`, puis mettre à jour le module.
 - **Pas de dépendance à `mail`** : le module n'installe ni Discuss ni le chatter. Le journal d'audit métier reste disponible et consultable depuis le tableau de bord et le menu Reporting & audit. La base `main` retrouve donc la liste d'applications antérieure au module, avec Apps comme écran d'accueil.
+
+### Correctif 1.2.2 (icône et cache navigateur)
+
+- **URL de l'icône versionnée conservée après mise à jour** : `update_list()` réinitialisait `ir.module.module.icon` avec le chemin statique sans suffixe, ce qui réaffichait l'ancienne icône mise en cache par le navigateur pendant 7 jours. L'URL versionnée (`?v=1.2.2`) est maintenant réappliquée après chaque mise à jour de la liste des applications et par la migration 1.2.2.
+- **Icône du menu racine rafraîchie** : `refresh_module_icon()` force également la reconstruction de l'attachment `web_icon_data` du menu Accréditation à partir de `static/description/icon.png`.
+- **Fichier icône inchangé** : `static/description/icon.png` reste le logo fourni par le projet ; seul le mécanisme de cache/version est corrigé.
 
 ### Correctif 1.2.1 (rapport de badge)
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Réapplique l'URL versionnée de l'icône après chaque chargement/mise à jour du module. -->
+    <function model="ir.module.module" name="refresh_sport_accreditation_icon"/>
+</odoo>
