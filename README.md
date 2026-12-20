@@ -25,11 +25,47 @@ Le module est autonome : les données fournies normalement par les autres brique
 
 ---
 
+## Récupérer le module depuis GitHub
+
+Dépôt public : [github.com/fadlianas/sport_accreditation](https://github.com/fadlianas/sport_accreditation)
+
+### Option 1 – Cloner avec Git
+
+Placer le module dans le dossier d'addons personnalisé de votre Odoo, sous le nom exact `sport_accreditation` :
+
+```bash
+git clone https://github.com/fadlianas/sport_accreditation.git <chemin_addons>/sport_accreditation
+```
+
+Exemple sous Windows (PowerShell) :
+
+```powershell
+git clone https://github.com/fadlianas/sport_accreditation.git C:\odoo\custom_addons\sport_accreditation
+```
+
+### Option 2 – Télécharger l'archive ZIP
+
+Depuis GitHub : **Code → Download ZIP**, puis extraire l'archive dans `<chemin_addons>` et renommer le dossier extrait en `sport_accreditation`.
+
+> Le nom du dossier doit être `sport_accreditation` : c'est le nom technique du module attendu par Odoo.
+
+---
+
 ## Prérequis et installation
 
-- Odoo **20.0**
-- Modules dépendants : `base`, `web` (déjà présents dans Odoo). Le module n'installe pas `mail` et n'ajoute donc pas l'application Discuss.
-- Le module doit être placé dans un dossier d'addons configuré, par exemple `custom_addons/sport_accreditation`.
+- **Odoo** : 20.0
+- **Version du module** : 1.2.0 (branche `main`, tag `v1.2.0`)
+- **Dépendances** : `base`, `web` (déjà présents dans Odoo). Le module n'installe pas `mail` et n'ajoute donc pas l'application Discuss.
+- **Dossier d'addons** : le dossier parent de `sport_accreditation` doit être déclaré dans `addons_path` (ne pas pointer directement sur le dossier du module).
+
+Exemple de configuration dans `odoo.conf` :
+
+```ini
+[options]
+addons_path = C:\odoo\addons,C:\odoo\custom_addons
+```
+
+Sous Linux/macOS, adapter les chemins (`/opt/odoo/addons,/opt/odoo/custom_addons`). Redémarrer Odoo après toute modification de `addons_path`.
 
 ### Installation depuis l'interface
 
@@ -37,33 +73,55 @@ Le module est autonome : les données fournies normalement par les autres brique
 2. Rechercher **Système d'Accréditation**.
 3. Installer le module.
 
+> Pour obtenir le jeu de données de démonstration, le plus simple est d'utiliser une **nouvelle base dédiée** avec la commande `--with-demo` ci-dessous (voir aussi la section « Données de démonstration »).
+
 ### Installation en ligne de commande
+
+Remplacer `C:\odoo\...` (ou `./...` sous Linux/macOS) par les chemins de votre installation, et `ma_base` par le nom de votre base. Odoo crée la base si elle n'existe pas encore (l'utilisateur PostgreSQL doit disposer du droit de création).
 
 Sans données de démonstration (comportement par défaut en Odoo 20) :
 
 ```powershell
-& 'D:\odoo\venv\Scripts\python.exe' 'D:\odoo\odoo-bin' `
-  -c 'D:\odoo\odoo.conf' -d <base> -i sport_accreditation `
+# Windows (PowerShell)
+& 'C:\odoo\venv\Scripts\python.exe' 'C:\odoo\odoo-bin' `
+  -c 'C:\odoo\odoo.conf' -d ma_base -i sport_accreditation `
   --stop-after-init
 ```
 
-Avec les données de démonstration :
+```bash
+# Linux/macOS
+./venv/bin/python ./odoo-bin -c ./odoo.conf -d ma_base -i sport_accreditation --stop-after-init
+```
+
+Avec les données de démonstration, sur une **nouvelle base dédiée** (`ma_base_demo`) :
 
 ```powershell
-& 'D:\odoo\venv\Scripts\python.exe' 'D:\odoo\odoo-bin' `
-  -c 'D:\odoo\odoo.conf' -d <base> -i sport_accreditation `
+# Windows (PowerShell)
+& 'C:\odoo\venv\Scripts\python.exe' 'C:\odoo\odoo-bin' `
+  -c 'C:\odoo\odoo.conf' -d ma_base_demo -i sport_accreditation `
   --with-demo --stop-after-init
+```
+
+```bash
+# Linux/macOS
+./venv/bin/python ./odoo-bin -c ./odoo.conf -d ma_base_demo -i sport_accreditation --with-demo --stop-after-init
 ```
 
 > En Odoo 20, les données de démonstration ne sont pas installées par défaut. Le fichier `demo/demo.xml` est volontairement minimal ; le jeu de démonstration réaliste est généré par le `post_init_hook` (`hooks.py` → `demo/seed.py`) uniquement lorsque le drapeau démo du module est actif.
 >
-> Le drapeau démo est positionné à l'installation sur une base initialisée avec `--with-demo`. Sur une base existante créée sans démo, `--with-demo` ne modifie pas ce drapeau : utiliser une base de démonstration dédiée (ou appeler le hook de chargement après avoir activé le drapeau démo du module).
+> `--with-demo` s'applique à une nouvelle base (ou à une installation initiale). Sur une base existante créée sans démo, il ne transforme pas la base : utiliser une base de démonstration dédiée, ou suivre la procédure « Ajouter les données de démo à une base existante » ci-dessous.
 
 ---
 
 ## Données de démonstration
 
-Après une installation avec `--with-demo`, le module crée automatiquement :
+### Base de démonstration dédiée (recommandé)
+
+1. Lancer l'installation avec `--with-demo` sur un **nouveau nom de base** (par exemple `ma_base_demo`) comme indiqué ci-dessus.
+2. Démarrer Odoo et ouvrir cette base (par exemple `http://localhost:8069/web/login?db=ma_base_demo`).
+3. Se connecter avec l'un des comptes de démonstration ci-dessous.
+
+Le module crée automatiquement :
 
 - un événement dynamique **Championnats Nationaux d'Été `<année>`** (code `DEMO-CNS<année>`), avec des dates relatives à la date d'installation ;
 - un site, 6 zones, 4 terminaux, 4 types de documents, 5 catégories, des règles d'accès, des modèles de badge, 3 quotas et 3 cadres sportifs ;
@@ -73,6 +131,32 @@ Après une installation avec `--with-demo`, le module crée automatiquement :
   - handball : flux provisoire sans confirmation finale ;
   - remplacement : ancien badge révoqué, nouveau dossier incomplet, puis complété/approuvé ;
   - prestataires et scans accordés/refusés.
+
+### Ajouter les données de démo à une base existante
+
+Si le module est déjà installé sur une base sans démo, le chargement automatique ne se déclenche pas. Sur une base de **test ou de démonstration uniquement**, lancer Odoo en mode shell :
+
+```powershell
+# Windows (PowerShell)
+& 'C:\odoo\venv\Scripts\python.exe' 'C:\odoo\odoo-bin' shell `
+  -c 'C:\odoo\odoo.conf' -d ma_base
+```
+
+```bash
+# Linux/macOS
+./venv/bin/python ./odoo-bin shell -c ./odoo.conf -d ma_base
+```
+
+Puis, dans la console Python Odoo :
+
+```python
+from odoo.addons.sport_accreditation.demo.seed import seed_demo_data
+
+seed_demo_data(env)
+env.cr.commit()
+```
+
+Le script est idempotent : si un événement de démonstration `DEMO-CNS...` existe déjà, il ne recrée rien. Recharger Odoo et se connecter avec l'un des comptes de démonstration ci-dessous.
 
 ### Comptes de démonstration
 
@@ -257,16 +341,24 @@ Les tests sont dans `tests/test_accreditation.py` (7 tests) :
 6. sécurité par rôles : délégation, prestataire (dont dépôt de pièce et refus de validation/approbation), auditeur, contrôleur ;
 7. rendu HTML du rapport de badge et tableau de bord.
 
-Exécution sur une base de test dédiée :
+Exécution sur une base de test dédiée (remplacer les chemins et `ma_base_test` par les vôtres) :
 
 ```powershell
-& 'D:\odoo\venv\Scripts\python.exe' 'D:\odoo\odoo-bin' `
-  -c 'D:\odoo\odoo.conf' -d <base_test> -i sport_accreditation `
-  --without-demo --test-enable --test-tags /sport_accreditation `
+# Windows (PowerShell)
+& 'C:\odoo\venv\Scripts\python.exe' 'C:\odoo\odoo-bin' `
+  -c 'C:\odoo\odoo.conf' -d ma_base_test -i sport_accreditation `
+  --test-enable --test-tags /sport_accreditation `
   --stop-after-init --http-port=8079
 ```
 
-> `--without-demo` est un drapeau booléen : ne pas lui donner de valeur (ne pas écrire `--without-demo=all`). En Odoo 20, l'absence de `--with-demo` suffit à installer sans démo.
+```bash
+# Linux/macOS
+./venv/bin/python ./odoo-bin -c ./odoo.conf -d ma_base_test -i sport_accreditation \
+  --test-enable --test-tags /sport_accreditation \
+  --stop-after-init --http-port=8079
+```
+
+> Utiliser une base de test dédiée et vierge : les tests créent et modifient des données métier. Sans `--with-demo`, la base est installée sans données de démonstration (comportement par défaut en Odoo 20).
 
 ---
 
