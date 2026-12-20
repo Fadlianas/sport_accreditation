@@ -1,366 +1,446 @@
 // ============================================================================
-// Système d'Accréditation — identité visuelle et tableau de bord
-// Les règles globales restent légères ; le tableau de bord est scopé .acc_dashboard
+// Système d'Accréditation — styles du tableau de bord Kanban
+// Tout est porté par .acc_dashboard : aucune règle ne s'applique hors du module.
+// Inspiré des interfaces de travail minimalistes (GitHub Primer) : surfaces
+// blanches, filets fins, typographie nette, accents rares et lisibles.
 // ============================================================================
 
-// Barre de navigation : bleu profond avec un accent rouge discret
-.o_main_navbar {
-    background: linear-gradient(110deg, #142644 0%, #1f3864 52%, #3f3a78 100%) !important;
-    border-bottom: 3px solid #d43c4c;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
-}
-
-.o_main_navbar .o_menu_brand {
-    font-weight: 700;
-    letter-spacing: 0.2px;
-}
-
-// Feuilles de formulaire : cartes plus douces et lisibles
-.o_form_view .o_form_sheet {
-    border-radius: 16px !important;
-    border: 1px solid #e4eaf5 !important;
-    box-shadow: 0 10px 28px rgba(31, 56, 100, 0.07) !important;
-}
-
-@media (max-width: 767.98px) {
-    .o_form_view .o_form_sheet {
-        border-radius: 12px !important;
-    }
-}
-
-// Lignes de liste : survol discret
-.o_list_view .o_data_row:hover {
-    background-color: #f5f8ff !important;
-}
-
-// ============================================================================
-// Tableau de bord Accréditation
-// ============================================================================
 .acc_dashboard {
-    .o_form_sheet_bg {
-        max-width: 1460px;
-        padding: 18px 20px 34px;
+    --acc-bg: #f6f8fa;
+    --acc-surface: #ffffff;
+    --acc-border: #d0d7de;
+    --acc-border-soft: #d8dee4;
+    --acc-text: #1f2328;
+    --acc-muted: #59636e;
+    --acc-faint: #8c959f;
+    --acc-blue: #0969da;
+    --acc-green: #1a7f37;
+    --acc-amber: #9a6700;
+    --acc-red: #cf222e;
+    --acc-purple: #8250df;
+    --acc-slate: #57606a;
+
+    min-height: 100%;
+    background: var(--acc-bg) !important;
+    color: var(--acc-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+}
+
+.acc_dashboard .o_content {
+    background: var(--acc-bg) !important;
+}
+
+// Barre de titre : on garde le fil d'Ariane, on retire le bruit (recherche, pagination).
+.acc_dashboard .o_control_panel {
+    background: var(--acc-bg) !important;
+    border-bottom: 1px solid var(--acc-border-soft) !important;
+    padding: 10px 24px !important;
+}
+
+.acc_dashboard .o_control_panel .o_searchview,
+.acc_dashboard .o_control_panel .o_cp_searchview,
+.acc_dashboard .o_control_panel .o_cp_switch_buttons,
+.acc_dashboard .o_control_panel .o_pager,
+.acc_dashboard .o_control_panel .o_cp_action_menus,
+.acc_dashboard .o_control_panel .o_form_view,
+.acc_dashboard .o_control_panel .o_cp_left .o_cp_buttons {
+    display: none !important;
+}
+
+.acc_dashboard .o_control_panel .breadcrumb {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--acc-text);
+}
+
+.acc_dashboard .o_control_panel .o_cp_left,
+.acc_dashboard .o_control_panel .o_cp_right {
+    min-height: 0;
+}
+
+.acc_dashboard .o_control_panel .o_cp_right {
+    display: none !important;
+}
+
+// ---------------------------------------------------------------------------
+// Plateau Kanban
+// ---------------------------------------------------------------------------
+.acc_dashboard .o_kanban_renderer {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    padding: 22px 24px 36px !important;
+    background: var(--acc-bg) !important;
+    user-select: none;
+}
+
+.acc_dashboard .o_kanban_group {
+    flex: 1 0 260px;
+    align-self: stretch;
+    min-width: 260px;
+    max-width: none;
+    margin: 0;
+    padding: 0 20px 0 0 !important;
+    border: 0 !important;
+    border-right: 1px solid var(--acc-border-soft) !important;
+    background: transparent !important;
+}
+
+.acc_dashboard .o_kanban_group + .o_kanban_group {
+    padding-left: 20px !important;
+}
+
+.acc_dashboard .o_kanban_group:last-child {
+    padding-right: 0 !important;
+    border-right: 0 !important;
+}
+
+.acc_dashboard .o_kanban_header {
+    position: static !important;
+    z-index: auto !important;
+    margin: 0 0 12px;
+    padding: 0 0 10px !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--acc-border-soft);
+}
+
+.acc_dashboard .o_kanban_header_title {
+    min-height: 0;
+    line-height: 1.25;
+    align-items: center;
+}
+
+.acc_dashboard .o_kanban_header .o_column_title {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.055em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--acc-muted) !important;
+}
+
+.acc_dashboard .o_kanban_header .o_column_title > span:last-child {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--acc-faint);
+}
+
+// On retire les contrôles de groupe et les menus contextuels du Kanban.
+.acc_dashboard .o_kanban_quick_add,
+.acc_dashboard .o_kanban_header .o_dropdown_kanban,
+.acc_dashboard .o_kanban_header .o_group_config_menu,
+.acc_dashboard .o_kanban_quick_create,
+.acc_dashboard .o_kanban_load_more,
+.acc_dashboard .o_kanban_record .o_dropdown_kanban,
+.acc_dashboard .o_kanban_record .o_kanban_record_menu,
+.acc_dashboard .o_view_nocontent,
+.acc_dashboard .o_kanban_column_quick_create {
+    display: none !important;
+}
+
+// Cartes : le wrapper Odoo est neutralisé, tout le style est dans .acc_card.
+.acc_dashboard .o_kanban_record {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: default !important;
+}
+
+.acc_dashboard .o_kanban_record > article {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.acc_dashboard .o_kanban_record:last-child {
+    margin-bottom: 0 !important;
+}
+
+// ---------------------------------------------------------------------------
+// Carte générique
+// ---------------------------------------------------------------------------
+.acc_dashboard .acc_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--acc-border);
+    border-radius: 6px;
+    background: var(--acc-surface);
+    color: var(--acc-text);
+    font: inherit;
+    text-align: left;
+    box-shadow: 0 1px 0 rgba(31, 35, 40, 0.03);
+    cursor: pointer;
+    appearance: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.acc_dashboard .acc_card:hover,
+.acc_dashboard .acc_card:focus-visible {
+    border-color: var(--tone, var(--acc-blue));
+    box-shadow: 0 3px 10px rgba(31, 35, 40, 0.08);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.acc_dashboard .acc_card:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(31, 35, 40, 0.08);
+}
+
+.acc_dashboard .acc_tone_blue { --tone: var(--acc-blue); }
+.acc_dashboard .acc_tone_green { --tone: var(--acc-green); }
+.acc_dashboard .acc_tone_amber { --tone: var(--acc-amber); }
+.acc_dashboard .acc_tone_red { --tone: var(--acc-red); }
+.acc_dashboard .acc_tone_purple { --tone: var(--acc-purple); }
+.acc_dashboard .acc_tone_slate { --tone: var(--acc-slate); }
+
+.acc_dashboard .acc_card_top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.acc_dashboard .acc_kdot {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--tone, var(--acc-blue));
+}
+
+.acc_dashboard .acc_card_label {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--acc-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.acc_dashboard .acc_card_go {
+    margin-left: auto;
+    color: var(--acc-faint);
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.acc_dashboard .acc_card:hover .acc_card_go,
+.acc_dashboard .acc_card:focus-visible .acc_card_go {
+    color: var(--tone, var(--acc-blue));
+    opacity: 1;
+}
+
+.acc_dashboard .acc_card_value {
+    margin-top: 7px;
+    color: var(--acc-text);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.acc_dashboard .acc_card_value .o_field_widget {
+    margin: 0 !important;
+    color: inherit !important;
+    font: inherit !important;
+}
+
+.acc_dashboard .acc_card_hint {
+    display: block;
+    margin-top: 4px;
+    overflow: hidden;
+    color: #6e7781;
+    font-size: 11.5px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+// ---------------------------------------------------------------------------
+// Cartes d'action (contrôle d'accès, audit)
+// ---------------------------------------------------------------------------
+.acc_dashboard .acc_card_action {
+    min-height: 118px;
+    justify-content: space-between;
+}
+
+.acc_dashboard .acc_card_action_top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.acc_dashboard .acc_mask {
+    display: inline-block;
+    width: 21px;
+    height: 21px;
+    background-color: var(--tone, var(--acc-blue));
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+}
+
+.acc_dashboard .acc_mask_scan {
+    -webkit-mask-image: url("/sport_accreditation/static/src/img/scan.svg");
+    mask-image: url("/sport_accreditation/static/src/img/scan.svg");
+}
+
+.acc_dashboard .acc_mask_audit {
+    -webkit-mask-image: url("/sport_accreditation/static/src/img/audit.svg");
+    mask-image: url("/sport_accreditation/static/src/img/audit.svg");
+}
+
+.acc_dashboard .acc_card_action_top .acc_card_go {
+    opacity: 0.55;
+}
+
+.acc_dashboard .acc_card:hover .acc_card_action_top .acc_card_go {
+    opacity: 1;
+}
+
+.acc_dashboard .acc_card_action_title {
+    display: block;
+    margin-top: 12px;
+    color: var(--acc-text);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.acc_dashboard .acc_card_action .acc_card_hint {
+    margin-top: 2px;
+    white-space: normal;
+}
+
+// ---------------------------------------------------------------------------
+// Carte de flux (lecture seule)
+// ---------------------------------------------------------------------------
+.acc_dashboard .acc_card_flow {
+    cursor: default;
+    padding-bottom: 8px;
+    background: #fbfcfd;
+}
+
+.acc_dashboard .acc_card_flow:hover {
+    border-color: var(--acc-border);
+    box-shadow: 0 1px 0 rgba(31, 35, 40, 0.03);
+    transform: none;
+}
+
+.acc_dashboard .acc_flow_list {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.acc_dashboard .acc_flow_list li {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid #eaeef2;
+}
+
+.acc_dashboard .acc_flow_list li:first-child {
+    border-top: 0;
+    padding-top: 4px;
+}
+
+.acc_dashboard .acc_flow_list li > span {
+    flex: 0 0 20px;
+    width: 20px;
+    padding-top: 1px;
+    color: var(--acc-faint);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.acc_dashboard .acc_flow_list strong {
+    display: block;
+    color: var(--acc-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.acc_dashboard .acc_flow_list em {
+    display: block;
+    margin-top: 1px;
+    color: #6e7781;
+    font-size: 11.5px;
+    font-style: normal;
+    line-height: 1.35;
+}
+
+// ---------------------------------------------------------------------------
+// Adaptatif
+// ---------------------------------------------------------------------------
+@media (max-width: 1100px) {
+    .acc_dashboard .o_kanban_renderer {
+        overflow-x: auto;
+        padding: 18px 18px 28px !important;
     }
 
-    .o_form_sheet {
-        margin: 0 !important;
-        padding: 0 !important;
-        max-width: none !important;
-        background: transparent !important;
-        border: 0 !important;
-        box-shadow: none !important;
+    .acc_dashboard .o_control_panel {
+        padding: 9px 18px !important;
     }
 
-    .acc_hero {
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 22px;
-        padding: 26px 30px;
-        border-radius: 22px;
-        color: #ffffff;
-        background: linear-gradient(120deg, #142644 0%, #1f3864 52%, #3f3a78 100%);
-        box-shadow: 0 18px 38px rgba(31, 56, 100, 0.22);
+    .acc_dashboard .o_kanban_group {
+        flex: 0 0 280px;
+        min-width: 280px;
+    }
+}
+
+@media (max-width: 640px) {
+    .acc_dashboard .o_kanban_renderer {
+        padding: 14px 14px 24px !important;
     }
 
-    .acc_hero::before {
-        content: "";
-        position: absolute;
-        top: -95px;
-        right: -55px;
-        width: 270px;
-        height: 270px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(212, 60, 76, 0.34) 0%, rgba(212, 60, 76, 0) 68%);
-        pointer-events: none;
+    .acc_dashboard .o_control_panel {
+        padding: 8px 14px !important;
     }
 
-    .acc_hero::after {
-        content: "";
-        position: absolute;
-        bottom: -115px;
-        left: 36%;
-        width: 250px;
-        height: 250px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(109, 91, 208, 0.28) 0%, rgba(109, 91, 208, 0) 70%);
-        pointer-events: none;
+    .acc_dashboard .o_kanban_group {
+        flex-basis: 260px;
+        min-width: 260px;
+        padding-right: 14px !important;
     }
 
-    .acc_hero_brand {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        min-width: 0;
-    }
-
-    .acc_hero_logo {
-        flex: 0 0 74px;
-        width: 74px;
-        height: 74px;
-        padding: 8px;
-        border-radius: 18px;
-        background: #ffffff;
-        object-fit: contain;
-        box-shadow: 0 8px 22px rgba(8, 18, 45, 0.28);
-    }
-
-    .acc_hero_eyebrow {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: #c7d4ef;
-    }
-
-    .acc_hero h1 {
-        margin: 4px 0 6px;
-        font-size: 1.85rem;
-        font-weight: 800;
-        line-height: 1.15;
-        color: #ffffff;
-    }
-
-    .acc_hero p {
-        margin: 0;
-        max-width: 640px;
-        color: #dbe4f8;
-        font-size: 0.95rem;
-    }
-
-    .acc_hero_actions {
-        position: relative;
-        z-index: 1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    button.acc_btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 17px;
-        border-radius: 999px;
-        border: 0;
-        font-size: 0.88rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    button.acc_btn:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 20px rgba(8, 18, 45, 0.22);
-    }
-
-    button.acc_btn_light {
-        background: #ffffff;
-        color: #1f3864;
-    }
-
-    button.acc_btn_ghost {
-        background: rgba(255, 255, 255, 0.12);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.34);
-    }
-
-    .acc_section {
-        margin-top: 26px;
-    }
-
-    .acc_section_title {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        margin: 0 0 12px;
-        color: #1f3864;
-        font-size: 0.82rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-    }
-
-    .acc_section_title::before {
-        content: "";
-        width: 5px;
-        height: 17px;
-        border-radius: 4px;
-        background: linear-gradient(180deg, #d43c4c 0%, #6d5bd0 100%);
-    }
-
-    .acc_kpi_grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .acc_kpi_grid_3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    button.acc_kpi {
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        width: 100%;
-        min-width: 0;
-        padding: 15px 16px;
-        text-align: left;
-        background: #ffffff;
-        border: 1px solid #e4eaf5;
-        border-radius: 16px;
-        box-shadow: 0 4px 14px rgba(31, 56, 100, 0.06);
-        cursor: pointer;
-        transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-
-    button.acc_kpi:hover {
-        transform: translateY(-2px);
-        border-color: #c5d2e9;
-        box-shadow: 0 12px 26px rgba(31, 56, 100, 0.12);
-    }
-
-    .acc_kpi_icon {
-        flex: 0 0 42px;
-        width: 42px;
-        height: 42px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 12px;
-        font-size: 1.05rem;
-    }
-
-    .acc_kpi_body {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        line-height: 1.2;
-    }
-
-    .acc_kpi_value,
-    .acc_kpi_value .o_field_widget {
-        margin: 0 !important;
-        color: #1f3864 !important;
-        font-size: 1.5rem;
-        font-weight: 800;
-        line-height: 1.12;
-        white-space: nowrap;
-    }
-
-    .acc_kpi_value input {
-        padding: 0;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        font-weight: inherit;
-        font-size: inherit;
-        pointer-events: none;
-    }
-
-    .acc_kpi_label {
-        margin-top: 2px;
-        color: #5d6b85;
-        font-size: 0.8rem;
-        font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .acc_kpi_blue .acc_kpi_icon { background: #e8f0ff; color: #1d4ed8; }
-    .acc_kpi_amber .acc_kpi_icon { background: #fff4dd; color: #b45309; }
-    .acc_kpi_purple .acc_kpi_icon { background: #f0ecff; color: #5b46c9; }
-    .acc_kpi_green .acc_kpi_icon { background: #e6f7ee; color: #15803d; }
-    .acc_kpi_red .acc_kpi_icon { background: #fdecef; color: #c22b3f; }
-    .acc_kpi_slate .acc_kpi_icon { background: #eef2f7; color: #475569; }
-
-    .acc_steps {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .acc_step {
-        display: flex;
-        gap: 12px;
-        align-items: flex-start;
-        padding: 14px 15px;
-        background: #ffffff;
-        border: 1px dashed #ccd8ec;
-        border-radius: 14px;
-    }
-
-    .acc_step_num {
-        flex: 0 0 28px;
-        width: 28px;
-        height: 28px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        color: #ffffff;
-        font-size: 0.8rem;
-        font-weight: 800;
-        background: linear-gradient(135deg, #1f3864 0%, #6d5bd0 100%);
-    }
-
-    .acc_step strong {
-        display: block;
-        color: #1f3864;
-        font-size: 0.86rem;
-        margin-bottom: 2px;
-    }
-
-    .acc_step > div > span {
-        display: block;
-        color: #66758f;
-        font-size: 0.78rem;
-        line-height: 1.35;
-    }
-
-    @media (max-width: 1100px) {
-        .acc_kpi_grid,
-        .acc_kpi_grid_3 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .acc_steps {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 640px) {
-        .o_form_sheet_bg {
-            padding: 12px 12px 24px;
-        }
-
-        .acc_hero {
-            padding: 20px;
-        }
-
-        .acc_hero_logo {
-            flex-basis: 56px;
-            width: 56px;
-            height: 56px;
-            padding: 6px;
-            border-radius: 14px;
-        }
-
-        .acc_hero h1 {
-            font-size: 1.45rem;
-        }
-
-        .acc_kpi_grid,
-        .acc_kpi_grid_3,
-        .acc_steps {
-            grid-template-columns: 1fr;
-        }
+    .acc_dashboard .o_kanban_group + .o_kanban_group {
+        padding-left: 14px !important;
     }
 }

@@ -11,4 +11,6 @@ from . import access
 from . import provider
 from . import audit
 from . import dashboard
+from . import dashboard_card
+from . import ir_module
 from . import settings

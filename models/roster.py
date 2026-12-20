@@ -5,26 +5,25 @@ from odoo.exceptions import UserError, ValidationError
 class AccreditationRoster(models.Model):
     _name = 'accreditation.roster'
     _description = "Roster d'accréditation (liste provisoire ou finale)"
-    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'event_id, sport_context_id, list_type, version desc, id desc'
 
     name = fields.Char(string="Roster", compute='_compute_name', store=True)
-    event_id = fields.Many2one('accreditation.event', string="Événement", required=True, tracking=True)
+    event_id = fields.Many2one('accreditation.event', string="Événement", required=True)
     sport_context_id = fields.Many2one(
         'accreditation.sport_context', string="Cadre sportif (mock Inscription Sportive)",
-        required=True, tracking=True,
+        required=True,
     )
     list_type = fields.Selection([
         ('provisional', 'Liste provisoire'),
         ('final', 'Liste finale'),
-    ], string="Type de liste", required=True, default='provisional', tracking=True)
-    version = fields.Integer(string="Version", default=1, required=True, tracking=True)
+    ], string="Type de liste", required=True, default='provisional')
+    version = fields.Integer(string="Version", default=1, required=True)
     state = fields.Selection([
         ('draft', 'Brouillon'),
         ('confirmed', 'Confirmée'),
         ('superseded', 'Remplacée'),
         ('cancelled', 'Annulée'),
-    ], string="Statut", default='draft', tracking=True)
+    ], string="Statut", default='draft')
     author_id = fields.Many2one('res.users', string="Auteur", default=lambda self: self.env.user, required=True)
     confirmed_by_id = fields.Many2one('res.users', string="Confirmé par", readonly=True)
     confirmed_at = fields.Datetime(string="Confirmé le", readonly=True)

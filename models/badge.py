@@ -7,7 +7,6 @@ from odoo.exceptions import UserError, ValidationError
 class AccreditationBadge(models.Model):
     _name = 'accreditation.badge'
     _description = "Badge d'accréditation"
-    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
     _rec_name = 'badge_number'
 
@@ -55,9 +54,9 @@ class AccreditationBadge(models.Model):
         ('revoked', 'Révoqué'),
         ('expired', 'Expiré'),
         ('replaced', 'Remplacé'),
-    ], string="Statut", default='draft', required=True, tracking=True)
-    valid_from = fields.Date(string="Valable du", required=True, tracking=True)
-    valid_to = fields.Date(string="Valable au", required=True, tracking=True)
+    ], string="Statut", default='draft', required=True)
+    valid_from = fields.Date(string="Valable du", required=True)
+    valid_to = fields.Date(string="Valable au", required=True)
 
     printed_at = fields.Datetime(string="Imprimé le", readonly=True)
     printed_by_id = fields.Many2one('res.users', string="Imprimé par", readonly=True)

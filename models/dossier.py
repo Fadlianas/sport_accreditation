@@ -5,14 +5,13 @@ from odoo.exceptions import AccessError, UserError
 class AccreditationDossier(models.Model):
     _name = 'accreditation.dossier'
     _description = "Dossier d'accréditation"
-    _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'id desc'
     _rec_name = 'name'
 
     name = fields.Char(string="Référence", default="Nouveau", required=True, copy=False, readonly=True)
-    partner_id = fields.Many2one('res.partner', string="Personne", required=True, ondelete='restrict', tracking=True)
+    partner_id = fields.Many2one('res.partner', string="Personne", required=True, ondelete='restrict')
     event_id = fields.Many2one('accreditation.event', string="Événement", required=True, ondelete='restrict', index=True)
-    category_id = fields.Many2one('accreditation.category', string="Catégorie", required=True, ondelete='restrict', tracking=True)
+    category_id = fields.Many2one('accreditation.category', string="Catégorie", required=True, ondelete='restrict')
     sport_context_id = fields.Many2one(
         'accreditation.sport_context', string="Cadre sportif",
         ondelete='set null', index=True,
@@ -34,12 +33,12 @@ class AccreditationDossier(models.Model):
         ('approved', 'Approuvé'),
         ('refused', 'Refusé'),
         ('cancelled', 'Annulé'),
-    ], string="Statut", default='pre_registered', required=True, tracking=True)
+    ], string="Statut", default='pre_registered', required=True)
 
     photo = fields.Binary(string="Photo", attachment=True)
-    photo_verified = fields.Boolean(string="Photo vérifiée", tracking=True)
-    identity_verified = fields.Boolean(string="Identité vérifiée", tracking=True)
-    eligibility_ok = fields.Boolean(string="Éligible", tracking=True)
+    photo_verified = fields.Boolean(string="Photo vérifiée")
+    identity_verified = fields.Boolean(string="Identité vérifiée")
+    eligibility_ok = fields.Boolean(string="Éligible")
     eligibility_notes = fields.Text(string="Notes d'éligibilité")
 
     document_ids = fields.One2many('accreditation.document', 'dossier_id', string="Documents")

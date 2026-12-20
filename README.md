@@ -19,7 +19,7 @@ Le module est autonome : les données fournies normalement par les autres brique
 - **Contrôle d'accès** : assistant de scan, journal des scans, décisions accordées/refusées motivées, liste noire, anti-passback optionnel.
 - **Prestataires** : sociétés prestataires, personnel rattaché, dossiers et badges, accès restreint à leur propre périmètre.
 - **Audit** : journal des actions sensibles (génération, impression, remise, suspension, révocation, remplacement, scans, etc.).
-- **Tableau de bord** : indicateurs d'accréditation, de badges et de scans.
+- **Tableau de bord** : vue Kanban compacte, organisée en colonnes Dossiers / Badges / Contrôle & pilotage / Raccourcis ; indicateurs cliquables et accès direct au contrôle d'accès et au journal d'audit.
 - **Paramètres** : événement par défaut, anti-passback, clé API, durée de conservation.
 - **API optionnelle** : endpoint de contrôle pour terminaux externes.
 
@@ -28,7 +28,7 @@ Le module est autonome : les données fournies normalement par les autres brique
 ## Prérequis et installation
 
 - Odoo **20.0**
-- Modules dépendants : `base`, `mail`, `web` (déjà présents dans Odoo).
+- Modules dépendants : `base`, `web` (déjà présents dans Odoo). Le module n'installe pas `mail` et n'ajoute donc pas l'application Discuss.
 - Le module doit être placé dans un dossier d'addons configuré, par exemple `custom_addons/sport_accreditation`.
 
 ### Installation depuis l'interface
@@ -236,12 +236,12 @@ La réponse contient `ok`, `result` (`granted`/`denied`), `reason`, `scan_id`, `
 
 ---
 
-## Interface, icône et nettoyage (v1.1.0)
+## Interface, icône et intégration Odoo (v1.2.0)
 
-- **Thème léger** : palette bleu profond / blanc, accents rouge et violet, navbar plus lisible, feuilles de formulaire arrondies, survol de listes plus doux. Le thème reste volontairement sobre et ne remplace pas l'interface Odoo.
-- **Tableau de bord refondu** : en-tête de marque, cartes d'indicateurs cliquables, raccourcis contrôle d'accès / audit et rappel du flux d'accréditation.
-- **Icône** : `static/description/icon.png` doit être carrée (512 × 512 recommandé). Le passage en 1.1.0 contient une migration qui recalcule `web_icon_data` du menu racine. Après un changement d'icône : mettre à jour le module, redémarrer Odoo et forcer le rafraîchissement du navigateur (Ctrl+F5 ou navigation privée) ; le cache PWA peut conserver l'ancienne icône.
-- **Nettoyage de la base `main`** : les modules de bot et connecteurs non nécessaires (`mail_bot`, `google_gmail`, `microsoft_outlook`, `sms`, `privacy_lookup`, `partner_autocomplete`, `auth_signup`, `phone_validation`, `iap_mail`, `auth_totp_mail`) ont été désinstallés. `mail` est conservé car le module l'utilise pour le chatter et les activités.
+- **Aucune modification globale d'Odoo** : le thème, la barre de navigation, les feuilles de formulaire et les listes Odoo restent ceux d'origine. Les styles du module sont tous portés par `.acc_dashboard` et ne s'appliquent qu'au tableau de bord.
+- **Tableau de bord Kanban** : vraie vue `<kanban>` Odoo, groupée par section, avec cartes compactes inspirées des interfaces de travail minimalistes (fond neutre, filets fins, chiffres en monospace, accents rares). Les icônes des raccourcis sont des SVG dédiés au module, pas des icônes Odoo génériques. Les 15 indicateurs et les 2 actions sont cliquables ; le flux d'accréditation est rappelé dans une carte dédiée.
+- **Icône** : `static/description/icon.png` reste l'icône fournie par le projet, inchangée. Pour éviter le cache navigateur de 7 jours sur les fichiers statiques, l'URL de l'icône de l'application est versionnée (`.../icon.png?v=1.2.0`) et le `web_icon_data` du menu racine est recalculé par la migration 1.2.0. Si l'icône est remplacée plus tard, incrémenter le suffixe de version dans `hooks.py` et dans la migration, puis mettre à jour le module.
+- **Pas de dépendance à `mail`** : le module n'installe ni Discuss ni le chatter. Le journal d'audit métier reste disponible et consultable depuis le tableau de bord et le menu Reporting & audit. La base `main` retrouve donc la liste d'applications antérieure au module, avec Apps comme écran d'accueil.
 
 ---
 
@@ -292,10 +292,13 @@ sport_accreditation/
 ├── controllers/api.py       # endpoint optionnel /api/accreditation/v1/check
 ├── data/                    # séquences, paramètres, cron
 ├── demo/                    # demo.xml minimal + seed.py (jeu réaliste)
-├── models/                  # événement, référentiels, roster, dossiers, badges, accès, prestataires, audit, dashboard, settings
+├── models/                  # événement, référentiels, roster, dossiers, badges, accès, prestataires, audit, dashboard Kanban, settings
+├── migrations/              # rafraîchissement de l'icône et de son URL versionnée
 ├── report/                  # rapport QWeb badge/QR
 ├── security/                # groupes + ir.access Odoo 20
 ├── static/description/      # icône du module
+├── static/src/img/          # icônes SVG propres au tableau de bord
+├── static/src/scss/         # styles strictement limités à .acc_dashboard
 ├── tests/                   # tests automatisés
 ├── views/                   # vues, menus, assistants, paramètres
 └── wizard/                  # assistant de scan + remplacement

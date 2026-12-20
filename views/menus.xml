@@ -2,7 +2,7 @@
     <data>
         <menuitem id="menu_accreditation_root"
                   name="Accréditation"
-                  sequence="70"
+                  sequence="510"
                   web_icon="sport_accreditation,static/description/icon.png"
                   groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_delegation,sport_accreditation.group_accreditation_controller,sport_accreditation.group_accreditation_provider,sport_accreditation.group_accreditation_auditor"/>
 
@@ -10,7 +10,7 @@
                   name="Tableau de bord"
                   sequence="10"
                   parent="menu_accreditation_root"
-                  action="sport_accreditation.action_accreditation_dashboard"
+                  action="sport_accreditation.action_accreditation_dashboard_cards"
                   groups="sport_accreditation.group_accreditation_agent,sport_accreditation.group_accreditation_manager,sport_accreditation.group_accreditation_controller,sport_accreditation.group_accreditation_delegation,sport_accreditation.group_accreditation_auditor"/>
 
         <menuitem id="menu_accreditation_roster"
