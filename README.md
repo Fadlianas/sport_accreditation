@@ -54,7 +54,7 @@ Depuis GitHub : **Code → Download ZIP**, puis extraire l'archive dans `<chemin
 ## Prérequis et installation
 
 - **Odoo** : 20.0
-- **Version du module** : 1.2.0 (branche `main`, tag `v1.2.0`)
+- **Version du module** : 1.2.1 (branche `main`, tag `v1.2.1`)
 - **Dépendances** : `base`, `web` (déjà présents dans Odoo). Le module n'installe pas `mail` et n'ajoute donc pas l'application Discuss.
 - **Dossier d'addons** : le dossier parent de `sport_accreditation` doit être déclaré dans `addons_path` (ne pas pointer directement sur le dossier du module).
 
@@ -230,7 +230,7 @@ L'assistant `accreditation.replace.wizard` :
 
 - **Une seule badge active par personne et par événement** (états actifs : brouillon, à imprimer, imprimé, remis, actif, suspendu).
 - L'impression marque le badge comme imprimé ; la remise (`action_hand_over`) l'active.
-- Le QR contient un **token opaque** ; le badge n'ouvre l'accès qu'en état `active`, dans sa période de validité, avec un droit de zone valide, sans liste noire active.
+- Le QR contient un **token opaque** et est généré comme image PNG intégrée au rapport (aucune URL externe requise) ; sa valeur peut être scannée par un lecteur QR puis saisie dans l'assistant de scan ou transmise à l'API. Le badge n'ouvre l'accès qu'en état `active`, dans sa période de validité, avec un droit de zone valide, sans liste noire active.
 - **Réimpression** : génère un nouveau token et invalide immédiatement l'ancien.
 - **Suspension / levée** : un badge suspendu refuse l'accès ; la levée le réactive.
 - **Révocation** : définitive, motif conservé dans le journal et l'audit.
@@ -303,7 +303,7 @@ La réponse contient `ok`, `result` (`granted`/`denied`), `reason`, `scan_id`, `
 
 ## Impression des badges et hypothèses de contrôle
 
-- Le rapport QWeb `report/badge_template.xml` produit un badge HTML/PDF avec photo, identité, catégorie, événement, numéro de badge, zones autorisées et **QR code** (`/report/barcode/QR/...`) encodant le token opaque.
+- Le rapport QWeb `report/badge_template.xml` produit un badge HTML/PDF (une page par badge) avec photo, identité, catégorie, événement, numéro de badge, zones autorisées, validité et **QR code PNG intégré** encodant le token opaque (`qr_payload`). Le QR est autonome : il est généré côté serveur et embarqué en data URI, sans dépendre de l'URL ou du port du serveur Odoo.
 - L'impression PDF nécessite `wkhtmltopdf` correctement configuré dans Odoo.
 - Le module gère le cycle **édition → impression → remise → activation → contrôle → suspension/révocation/réimpression** au niveau logiciel.
 - L'intégration matérielle (imprimantes de badges, lecteurs QR fixes, tourniquets) n'est pas incluse : les scans peuvent être saisis via l'assistant Odoo ou envoyés à l'API externe.
@@ -326,6 +326,12 @@ La réponse contient `ok`, `result` (`granted`/`denied`), `reason`, `scan_id`, `
 - **Tableau de bord Kanban** : vraie vue `<kanban>` Odoo, groupée par section, avec cartes compactes inspirées des interfaces de travail minimalistes (fond neutre, filets fins, chiffres en monospace, accents rares). Les icônes des raccourcis sont des SVG dédiés au module, pas des icônes Odoo génériques. Les 15 indicateurs et les 2 actions sont cliquables ; le flux d'accréditation est rappelé dans une carte dédiée.
 - **Icône** : `static/description/icon.png` reste l'icône fournie par le projet, inchangée. Pour éviter le cache navigateur de 7 jours sur les fichiers statiques, l'URL de l'icône de l'application est versionnée (`.../icon.png?v=1.2.0`) et le `web_icon_data` du menu racine est recalculé par la migration 1.2.0. Si l'icône est remplacée plus tard, incrémenter le suffixe de version dans `hooks.py` et dans la migration, puis mettre à jour le module.
 - **Pas de dépendance à `mail`** : le module n'installe ni Discuss ni le chatter. Le journal d'audit métier reste disponible et consultable depuis le tableau de bord et le menu Reporting & audit. La base `main` retrouve donc la liste d'applications antérieure au module, avec Apps comme écran d'accueil.
+
+### Correctif 1.2.1 (rapport de badge)
+
+- **Texte du badge propre** : le rapport utilise le conteneur `article` standard d'Odoo ; wkhtmltopdf conserve ainsi l'encodage UTF-8 (accents et tirets cadratins corrects) au lieu d'afficher des caractères illisibles.
+- **QR code réellement présent et scannable** : le QR est généré côté serveur (`accreditation.badge.qr_image`) et intégré au rapport en PNG/data URI. Il encode le token opaque du badge et se vérifie avec l'assistant de contrôle d'accès ou l'API.
+- **PDF plus propre** : une seule page par badge (suppression de la page blanche finale) et styles de tableau neutralisés pour éviter les bordures parasites.
 
 ---
 

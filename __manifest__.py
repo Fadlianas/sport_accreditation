@@ -20,7 +20,7 @@ pouvoir être remplacés par les données réelles des autres modules.
     'author': "Projet ERP — Groupe 3",
     'website': "https://github.com/",
     'category': 'Operations/Event Management',
-    'version': '1.2.0',
+    'version': '1.2.1',
     'license': 'LGPL-3',
     'depends': ['base', 'web'],
     'data': [

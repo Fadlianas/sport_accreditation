@@ -578,9 +578,14 @@ class TestAccreditation(TransactionCase):
         report = self.env.ref("sport_accreditation.action_report_accreditation_badge")
         html, _fmt = self.env["ir.actions.report"]._render_qweb_html(report.id, badge.ids)
         html_text = html.decode("utf-8") if isinstance(html, bytes) else html
+        self.assertIn("class=\"article\"", html_text)
         self.assertIn(badge.badge_number, html_text)
-        self.assertIn(badge.token, html_text)
-        self.assertIn("/report/barcode/QR/", html_text)
+        self.assertNotIn(badge.token, html_text)
+        self.assertEqual(badge.qr_payload, badge.token)
+        qr_b64 = badge.qr_image.to_base64()
+        self.assertTrue(base64.b64decode(qr_b64).startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertIn(f"data:image/png;base64,{qr_b64}", html_text)
+        self.assertNotIn("/report/barcode/QR/", html_text)
 
         dashboard = self.env["accreditation.dashboard"].create({})
         self.assertGreaterEqual(dashboard.dossier_total, 1)

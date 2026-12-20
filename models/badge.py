@@ -2,6 +2,7 @@ import secrets
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import BinaryBytes
 
 
 class AccreditationBadge(models.Model):
@@ -22,6 +23,7 @@ class AccreditationBadge(models.Model):
         default=lambda self: self._generate_token(),
     )
     qr_payload = fields.Char(string="Contenu QR", compute='_compute_qr_payload')
+    qr_image = fields.Binary(string="QR code", compute='_compute_qr_image')
     dossier_id = fields.Many2one('accreditation.dossier', string="Dossier", required=True, ondelete='cascade', index=True)
     partner_id = fields.Many2one(
         'res.partner', string="Personne", related='dossier_id.partner_id',
@@ -86,6 +88,19 @@ class AccreditationBadge(models.Model):
     def _compute_qr_payload(self):
         for badge in self:
             badge.qr_payload = badge.token or ''
+
+    @api.depends('qr_payload')
+    def _compute_qr_image(self):
+        Report = self.env['ir.actions.report']
+        for badge in self:
+            if not badge.qr_payload:
+                badge.qr_image = False
+                continue
+            png = Report.barcode(
+                'QR', badge.qr_payload,
+                width=256, height=256, quiet=True, barLevel='Q',
+            )
+            badge.qr_image = BinaryBytes(png)
 
     @api.depends('zone_right_ids.zone_id.complete_name', 'zone_right_ids.active')
     def _compute_zone_names(self):
